@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Hub Admin</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-admin-page="true">
+  <div class="page-shell app-shell admin-shell">
+    <section class="hero-top admin-hero">
+      <div class="hero-header admin-header">
+        <div class="logo-placeholder">
+          <img class="logo-image" src="Music.logo.jpg" alt="Music Hub logo" />
+        </div>
+        <div>
+          <div class="hero-eyebrow">Music Hub Admin</div>
+          <div class="hero-title">Dashboard</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="app-inner admin-inner">
+      <aside class="sidebar admin-sidebar">
+        <a class="nav-item active" href="Admin.html">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">Dashboard</span>
+        </a>
+        <a class="nav-item" href="Managemusic.html">
+          <span class="nav-icon">🎵</span>
+          <span class="nav-label">Manage Music</span>
+        </a>
+        <a class="nav-item" href="manageuser.html">
+          <span class="nav-icon">👤</span>
+          <span class="nav-label">Manage User</span>
+        </a>
+        <a class="nav-item" id="signout-btn" href="#" style="margin-top:auto;">
+          <span class="nav-icon">🚪</span>
+          <span class="nav-label">Sign Out</span>
+        </a>
+      </aside>
+
+      <main class="content-area admin-content">
+        <section class="admin-dashboard" id="dashboard">
+          <div class="dashboard-headline">
+            <div>
+              <div class="dashboard-title">Key Platform Metrics</div>
+              <div class="dashboard-subtitle">Overview of recent activity and top performers.</div>
+            </div>
+          </div>
+
+          <div class="admin-metrics-grid">
+            <article class="admin-card small-card">
+              <div class="admin-card-label">Total Tracks</div>
+              <div class="admin-card-value" id="stat-tracks">0</div>
+            </article>
+            <article class="admin-card small-card">
+              <div class="admin-card-label">Total Users</div>
+              <div class="admin-card-value" id="stat-users">0</div>
+            </article>
+            <article class="admin-card small-card">
+              <div class="admin-card-label">Artists</div>
+              <div class="admin-card-value" id="stat-artists">0</div>
+            </article>
+            <article class="admin-card small-card">
+              <div class="admin-card-label">Total Plays</div>
+              <div class="admin-card-value" id="stat-plays">0</div>
+            </article>
+            <article class="admin-card large-card admin-events-card" id="events">
+              <div class="admin-card-label">Recent System Events</div>
+              <ul class="events-list" id="events-list">
+                <li>No recent activity</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="manage-music-panel" id="manage-music">
+          <div class="panel-top">
+            <div>
+              <h2 class="section-title">Manage Music</h2>
+            </div>
+            <div class="panel-controls">
+              <div class="search-row admin-search-row">
+                <input class="search-input admin-search" placeholder="Search" />
+                <button class="search-icon" type="button">🔍</button>
+              </div>
+              <a class="btn add-btn" href="#add-track-modal">+ Add New Track</a>
+            </div>
+          </div>
+
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Title</th><th>Artist</th><th>Date Added</th><th></th></tr>
+              </thead>
+              <tbody id="admin-track-list">
+                <tr><td colspan="4">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="add-track-modal" class="modal-overlay">
+      <div class="modal-panel">
+        <a class="modal-close" href="#">×</a>
+        <h3>Add / Edit Music</h3>
+        <form class="admin-form">
+          <label>Track Title<input type="text" placeholder="Track Title" /></label>
+          <label>Artist Name<input type="text" placeholder="Artist Name" /></label>
+          <div class="row-grid">
+            <label>Album Name<input type="text" placeholder="Album Name" /></label>
+            <label>Release Year<input type="text" placeholder="1997" /></label>
+          </div>
+          <button class="file-btn" type="button">Upload Audio File</button>
+          <button class="file-btn" type="button">Upload Cover Art</button>
+          <div class="modal-actions">
+            <button class="btn cancel-btn" type="button" onclick="location.href='#'">Cancel</button>
+            <button class="btn delete-btn" type="button">Delete Track</button>
+            <button class="btn save-btn" type="button">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

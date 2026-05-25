@@ -1,0 +1,40 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Hub</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="signin-page">
+  <div class="page-shell">
+    <section class="hero-top">
+      <div class="hero-header">
+        <div class="logo-placeholder">
+          <img class="logo-image" src="Music.logo.jpg" alt="Music Hub logo" />
+        </div>
+        <div class="hero-title">MUSIC HUB</div>
+      </div>
+    </section>
+
+    <main class="auth-area">
+      <form class="auth-form" onsubmit="return false;">
+        <div class="form-label">SIGN IN</div>
+
+        <input class="auth-input" type="email" name="email" placeholder="email" required />
+        <input class="auth-input" type="password" name="password" placeholder="password" required />
+
+        <div class="forgot-row">
+          <a href="forgotpass.html" class="forgot-link">Forgot your password?</a>
+        </div>
+
+        <button type="button" class="signin-button" id="signin-btn">Sign in</button>
+      </form>
+
+      <p class="signup-text"><a class="signup-link" href="register.html">Don't have an account?</a></p>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

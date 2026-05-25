@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Hub — Library</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell app-shell">
+    <section class="hero-top">
+      <div class="hero-header">
+        <a class="home-link" href="Home.html">
+          <div class="logo-placeholder">
+            <img class="logo-image" src="Music.logo.jpg" alt="Music Hub logo" />
+          </div>
+        </a>
+        <a class="home-link" href="Home.html">
+          <div class="hero-title">MUSIC HUB</div>
+        </a>
+      </div>
+    </section>
+
+    <div class="app-inner">
+      <aside class="sidebar">
+        <a class="nav-icon" href="Home.html" title="Home">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 10.5L12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10.5z" stroke="#f4ebe4" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="nav-icon" href="Profile.html" title="Profile">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="8" r="3" stroke="#f4ebe4" stroke-width="1.2"/><path d="M4 20a8 8 0 0 1 16 0" stroke="#f4ebe4" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </a>
+        <a class="nav-icon active" href="library.html" title="Library">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="4" width="6" height="16" rx="1" stroke="#f4ebe4" stroke-width="1.2"/><rect x="15" y="4" width="6" height="11" rx="1" stroke="#f4ebe4" stroke-width="1.2"/></svg>
+        </a>
+        <a class="nav-icon" href="favorite.html" title="Favorites">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20.8 6.6a4.5 4.5 0 0 0-6.3 0L12 9.1l-2.5-2.5a4.5 4.5 0 1 0-6.3 6.3L12 21l8.8-8.8a4.5 4.5 0 0 0 0-6.3z" stroke="#f4ebe4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="nav-icon" id="signout-btn" href="#" title="Sign Out">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4m7 14l5-5-5-5m5 5H9" stroke="#f4ebe4" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </aside>
+
+      <main class="content-area library">
+        <h2 class="section-title">Your Library</h2>
+
+        <div class="search-row compact">
+          <input id="global-search" class="search-input" placeholder="What do you want to listen to?" />
+        </div>
+
+        <section class="card-panel favorites-panel">
+          <div class="cards-grid" id="library-grid">
+            <article class="card" data-title="Leaves" data-artist="Ben&Ben">
+              <img src="album1.jpg" alt="Album" />
+              <div class="card-title">Leaves<br/><span class="card-sub">Ben&Ben · 2017</span></div>
+              <a class="play-btn" href="musicplay.html?title=Leaves&artist=Ben%26Ben&img=album1.jpg&src=audio1.mp3">Play now</a>
+            </article>
+
+            <article class="card" data-title="711" data-artist="TONEEJAY">
+              <img src="album2.jpg" alt="Album" />
+              <div class="card-title">711<br/><span class="card-sub">TONEEJAY · 2024</span></div>
+              <a class="play-btn" href="musicplay.html?title=711&artist=TONEEJAY&img=album2.jpg&src=audio2.mp3">Play now</a>
+            </article>
+
+            <article class="card" data-title="Take All The Love" data-artist="Arthur Nery">
+              <img src="album3.jpg" alt="Album" />
+              <div class="card-title">Take All The Love<br/><span class="card-sub">Arthur Nery · 2021</span></div>
+              <a class="play-btn" href="musicplay.html?title=Take%20All%20The%20Love&artist=Arthur%20Nery&img=album3.jpg&src=audio3.mp3">Play now</a>
+            </article>
+
+            <article class="card" data-title="Nandito Ako" data-artist="Ogie Alcasid">
+              <img src="album4.jpg" alt="Album" />
+              <div class="card-title">Nandito Ako<br/><span class="card-sub">Ogie Alcasid</span></div>
+              <a class="play-btn" href="musicplay.html?title=Nandito%20Ako&artist=Ogie%20Alcasid&img=album4.jpg&src=audio4.mp3">Play now</a>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Hub Admin � Manage Music</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-admin-page="true">
+  <div class="page-shell app-shell admin-shell">
+    <section class="hero-top admin-hero">
+      <div class="hero-header admin-header">
+        <div class="logo-placeholder">
+          <img class="logo-image" src="Music.logo.jpg" alt="Music Hub logo" />
+        </div>
+        <div>
+          <div class="hero-eyebrow">Music Hub Admin</div>
+          <div class="hero-title">Manage Music</div>
+          <div class="dashboard-subtitle">Keep the catalog, uploads, and artists in sync.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="app-inner admin-inner">
+      <aside class="sidebar admin-sidebar">
+        <a class="nav-item" href="Admin.html">
+          <span class="nav-icon">??</span>
+          <span class="nav-label">Dashboard</span>
+        </a>
+        <a class="nav-item active" href="Managemusic.html">
+          <span class="nav-icon">🎵</span>
+          <span class="nav-label">Manage Music</span>
+        </a>
+        <a class="nav-item" href="manageuser.html">
+          <span class="nav-icon">👤</span>
+          <span class="nav-label">Manage User</span>
+        </a>
+        <a class="nav-item" id="signout-btn" href="#" style="margin-top:auto;">
+          <span class="nav-icon">🚪</span>
+          <span class="nav-label">Sign Out</span>
+        </a>
+      </aside>
+
+      <main class="content-area admin-content">
+        <section class="admin-dashboard">
+          <div class="dashboard-headline">
+            <div>
+              <div class="dashboard-title">Track Library Overview</div>
+              <div class="dashboard-subtitle">Organize the latest releases and keep your collection up to date.</div>
+            </div>
+          </div>
+
+          <div class="admin-metrics-grid">
+            <article class="admin-card small-card">
+              <div class="admin-card-label">Total Tracks</div>
+              <div class="admin-card-value" id="mgmt-tracks">0</div>
+            </article>
+            <article class="admin-card small-card">
+              <div class="admin-card-label">Artists</div>
+              <div class="admin-card-value" id="mgmt-artists">0</div>
+            </article>
+            <article class="admin-card small-card">
+              <div class="admin-card-label">Total Users</div>
+              <div class="admin-card-value" id="mgmt-users">0</div>
+            </article>
+            <article class="admin-card large-card admin-events-card">
+              <div class="admin-card-label">Recent Activity</div>
+              <ul class="events-list" id="mgmt-events">
+                <li>No recent activity</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="manage-music-panel">
+          <div class="panel-top">
+            <div>
+              <h2 class="section-title">Track Catalog</h2>
+              <div class="dashboard-subtitle">Search and edit entries across the music library.</div>
+            </div>
+            <div class="panel-controls">
+              <div class="search-row admin-search-row">
+                <input class="search-input admin-search" placeholder="Search tracks, artists, albums" />
+                <button class="search-icon" type="button">??</button>
+              </div>
+              <a class="btn add-btn" href="#add-track-modal">+ Add New Track</a>
+            </div>
+          </div>
+
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Artist</th>
+                  <th>Album</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Midnight Run</td>
+                  <td>Night Nova</td>
+                  <td>Afterglow</td>
+                  <td><span class="status-pill active">Published</span></td>
+                  <td>
+                    <div class="user-actions">
+                      <button class="icon-btn">?</button>
+                      <button class="icon-btn delete-btn">??</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Sunflower Drive</td>
+                  <td>Claire Vale</td>
+                  <td>Golden Hour</td>
+                  <td><span class="status-pill pending">Pending</span></td>
+                  <td>
+                    <div class="user-actions">
+                      <button class="icon-btn">?</button>
+                      <button class="icon-btn delete-btn">??</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Heartbeat City</td>
+                  <td>Omega Pulse</td>
+                  <td>Neon Nights</td>
+                  <td><span class="status-pill active">Published</span></td>
+                  <td>
+                    <div class="user-actions">
+                      <button class="icon-btn">?</button>
+                      <button class="icon-btn delete-btn">??</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Blue Horizon</td>
+                  <td>Sea Glass</td>
+                  <td>Coastal</td>
+                  <td><span class="status-pill inactive">Draft</span></td>
+                  <td>
+                    <div class="user-actions">
+                      <button class="icon-btn">?</button>
+                      <button class="icon-btn delete-btn">??</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="add-track-modal" class="modal-overlay">
+      <div class="modal-panel">
+        <a class="modal-close" href="#">×</a>
+        <h3 id="modal-title">Add New Track</h3>
+        <div class="admin-form">
+          <input id="track-id" type="hidden" />
+          <label>Track Title<input id="track-title" type="text" placeholder="Track Title" /></label>
+          <label>Artist<select id="track-artist"><option value="">Select artist</option></select></label>
+          <label>Album Name<input id="track-album" type="text" placeholder="Album Name" /></label>
+          <div class="row-grid">
+            <label>Release Year<input id="track-year" type="number" placeholder="2025" /></label>
+            <label>Genre<select id="track-genre">
+              <option value="">Select genre</option>
+              <option>Pop</option>
+              <option>Rock</option>
+              <option>R&B</option>
+              <option>Hip Hop</option>
+              <option>Jazz</option>
+              <option>Classical</option>
+              <option>Electronic</option>
+              <option>Folk</option>
+              <option>Indie</option>
+              <option>OPM</option>
+              <option>Other</option>
+            </select></label>
+          </div>
+          <label>Audio File (.mp3)<input id="track-audio" type="file" accept=".mp3,audio/*" /></label>
+          <label>Or Audio URL<input id="track-audio-url" type="text" placeholder="https://..." /></label>
+          <label>Cover Art<input id="track-cover" type="file" accept="image/*" /></label>
+          <label>Or Cover URL<input id="track-cover-url" type="text" placeholder="https://..." /></label>
+          <div class="modal-actions">
+            <a class="btn cancel-btn" href="#">Cancel</a>
+            <button class="btn save-btn" id="track-save" type="button">Save Changes</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

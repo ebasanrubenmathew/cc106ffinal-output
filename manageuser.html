@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Hub Admin � Manage User</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-admin-page="true">
+  <div class="page-shell app-shell admin-shell">
+    <section class="hero-top admin-hero">
+      <div class="hero-header admin-header">
+        <div class="logo-placeholder">
+          <img class="logo-image" src="Music.logo.jpg" alt="Music Hub logo" />
+        </div>
+        <div>
+          <div class="hero-eyebrow">Music Hub Admin</div>
+          <div class="hero-title">Manage Users</div>
+          <div class="dashboard-subtitle">Review accounts, roles, and activity for every member.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="app-inner admin-inner">
+      <aside class="sidebar admin-sidebar">
+        <a class="nav-item" href="Admin.html">
+          <span class="nav-icon">??</span>
+          <span class="nav-label">Dashboard</span>
+        </a>
+        <a class="nav-item" href="Managemusic.html">
+          <span class="nav-icon">??</span>
+          <span class="nav-label">Manage Music</span>
+        </a>
+        <a class="nav-item active" href="manageuser.html">
+          <span class="nav-icon">👤</span>
+          <span class="nav-label">Manage User</span>
+        </a>
+        <a class="nav-item" id="signout-btn" href="#" style="margin-top:auto;">
+          <span class="nav-icon">🚪</span>
+          <span class="nav-label">Sign Out</span>
+        </a>
+      </aside>
+
+      <main class="content-area admin-content">
+        <section class="admin-dashboard">
+          <div class="dashboard-headline">
+            <div>
+              <div class="dashboard-title">User Administration</div>
+              <div class="dashboard-subtitle">Monitor user accounts, roles, and membership status.</div>
+            </div>
+          </div>
+
+          <div class="admin-metrics-grid">
+            <article class="admin-card small-card">
+              <div class="admin-card-label">Total Users</div>
+              <div class="admin-card-value" id="user-total">0</div>
+            </article>
+            <article class="admin-card small-card">
+              <div class="admin-card-label">Admins</div>
+              <div class="admin-card-value" id="user-admins">0</div>
+            </article>
+            <article class="admin-card small-card">
+              <div class="admin-card-label">Listeners</div>
+              <div class="admin-card-value" id="user-listeners">0</div>
+            </article>
+            <article class="admin-card large-card admin-events-card">
+              <div class="admin-card-label">Recent Users</div>
+              <ul class="events-list" id="user-recent">
+                <li>No users yet</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="manage-music-panel">
+          <div class="panel-top">
+            <div>
+              <h2 class="section-title">User Directory</h2>
+              <div class="dashboard-subtitle">Search accounts and manage permissions for each user.</div>
+            </div>
+            <div class="panel-controls">
+              <div class="search-row admin-search-row">
+                <input class="search-input admin-search" placeholder="Search by name, email, role" />
+                <button class="search-icon" type="button">??</button>
+              </div>
+              <a class="btn add-btn" href="#">+ Invite User</a>
+            </div>
+          </div>
+
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Christina Moore</td>
+                  <td>christina@musichub.com</td>
+                  <td>Admin</td>
+                  <td><span class="status-pill active">Active</span></td>
+                  <td>
+                    <div class="user-actions">
+                      <button class="icon-btn">?</button>
+                      <button class="icon-btn delete-btn">??</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Jason Vale</td>
+                  <td>jason@musichub.com</td>
+                  <td>Editor</td>
+                  <td><span class="status-pill active">Active</span></td>
+                  <td>
+                    <div class="user-actions">
+                      <button class="icon-btn">?</button>
+                      <button class="icon-btn delete-btn">??</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Alina Reyes</td>
+                  <td>alina@musichub.com</td>
+                  <td>Listener</td>
+                  <td><span class="status-pill pending">Pending</span></td>
+                  <td>
+                    <div class="user-actions">
+                      <button class="icon-btn">?</button>
+                      <button class="icon-btn delete-btn">??</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Marco Santos</td>
+                  <td>marco@musichub.com</td>
+                  <td>Listener</td>
+                  <td><span class="status-pill inactive">Suspended</span></td>
+                  <td>
+                    <div class="user-actions">
+                      <button class="icon-btn">?</button>
+                      <button class="icon-btn delete-btn">??</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

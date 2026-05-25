@@ -1,0 +1,41 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Hub — Reset Password</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="confirm-page">
+  <div class="page-shell">
+    <section class="hero-top">
+      <div class="hero-header">
+        <div class="logo-placeholder">
+          <img class="logo-image" src="Music.logo.jpg" alt="Music Hub logo" />
+        </div>
+        <div class="hero-title">MUSIC HUB</div>
+      </div>
+    </section>
+
+    <main class="auth-area">
+      <form class="auth-form" id="reset-form" style="display:none;">
+        <div class="form-caption">SET NEW PASSWORD</div>
+
+        <input class="auth-input" id="new-password" type="password" placeholder="New password (min 6 chars)" required minlength="6" />
+        <button type="submit" class="signin-button" id="reset-btn">Update Password</button>
+        <p id="reset-msg" style="font-size:0.85rem;color:#C48282;min-height:1.2em;margin-top:8px;"></p>
+      </form>
+
+      <div id="reset-waiting" class="auth-form">
+        <div class="form-caption">CHECK YOUR EMAIL</div>
+        <p style="color:#e7d3d7;text-align:center;line-height:1.5;">
+          We sent a password reset link. Click it to return here and set a new password.
+        </p>
+        <p class="signup-text"><a class="signup-link" href="index.html">Back to Sign In</a></p>
+      </div>
+    </main>
+  </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

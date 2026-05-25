@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Hub Password Reset</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="forgot-page">
+  <div class="page-shell">
+    <section class="hero-top">
+      <div class="hero-header">
+        <div class="logo-placeholder">
+          <img class="logo-image" src="Music.logo.jpg" alt="Music Hub logo" />
+        </div>
+        <div class="hero-title">MUSIC HUB</div>
+      </div>
+    </section>
+
+    <main class="auth-area">
+      <form class="auth-form" id="forgot-form">
+        <div class="form-caption">PASSWORD FORGOTTEN</div>
+
+        <input class="auth-input" id="forgot-email" type="email" placeholder="Enter Your Email" required />
+        <button type="submit" class="signin-button" id="forgot-btn">Confirm Email</button>
+        <p id="forgot-msg" style="font-size:0.85rem;color:#C48282;min-height:1.2em;margin-top:8px;"></p>
+      </form>
+
+      <p class="signup-text"><a class="signup-link" href="index.html">Back to Sign In</a></p>
+    </main>
+  </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
