@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Music Hub — SIA Final Project Documentation</title>
+<style>
+  @page {
+    margin: 2cm;
+    size: A4;
+    @bottom-center { content: counter(page); font-size: 10px; color: #666; }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #222; line-height: 1.6; padding: 0; }
+  .page { max-width: 210mm; margin: 0 auto; padding: 20mm 15mm; }
+
+  h1 { font-size: 28px; color: #1a1a2e; margin-bottom: 10px; }
+  h2 { font-size: 22px; color: #e94560; border-bottom: 3px solid #e94560; padding-bottom: 6px; margin: 30px 0 15px; page-break-after: avoid; }
+  h3 { font-size: 18px; color: #16213e; margin: 20px 0 10px; }
+  h4 { font-size: 15px; color: #4361ee; margin: 15px 0 8px; }
+  p { margin-bottom: 10px; }
+
+  pre { background: #f4f4f8; border: 1px solid #ddd; border-radius: 6px; padding: 12px 16px; font-size: 13px; overflow-x: auto; margin: 10px 0; font-family: 'Consolas', 'Courier New', monospace; }
+  code { font-family: 'Consolas', 'Courier New', monospace; font-size: 13px; }
+  p > code, li > code { background: #f0f0f5; padding: 2px 6px; border-radius: 3px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: left; }
+  th { background: #1a1a2e; color: #fff; font-weight: 600; }
+  tr:nth-child(even) { background: #f9f9fc; }
+
+  ul, ol { margin: 8px 0 12px 25px; }
+  li { margin-bottom: 4px; }
+
+  .cover { text-align: center; padding-top: 80px; page-break-after: always; }
+  .cover h1 { font-size: 36px; color: #1a1a2e; }
+  .cover h2 { font-size: 24px; color: #e94560; border: none; margin: 10px 0; }
+  .cover .subtitle { font-size: 18px; color: #666; margin: 20px 0; }
+  .cover .meta { font-size: 14px; color: #888; margin-top: 50px; }
+  .cover .meta p { margin: 4px 0; }
+
+  .toc { page-break-after: always; }
+  .toc h2 { border: none; color: #1a1a2e; }
+  .toc ul { list-style: none; margin: 20px 0; }
+  .toc li { padding: 6px 0; border-bottom: 1px dotted #ccc; }
+  .toc li a { text-decoration: none; color: #4361ee; }
+  .toc .num { font-weight: 700; color: #e94560; margin-right: 8px; }
+
+  .diagram-box { background: #f4f4f8; border: 2px solid #1a1a2e; border-radius: 8px; padding: 16px; margin: 15px 0; text-align: center; font-family: 'Consolas', monospace; font-size: 14px; line-height: 2; }
+  .diagram-box .arrow { color: #e94560; font-weight: bold; }
+  .diagram-box .label { font-weight: bold; }
+  .diagram-box .sub { font-size: 12px; color: #666; }
+  .diagram-box.new { border-color: #e94560; background: #fff5f5; }
+  .diagram-box.old { border-color: #888; background: #f9f9f9; }
+
+  .badge { display: inline-block; background: #4ecca3; color: #fff; padding: 2px 10px; border-radius: 10px; font-size: 12px; font-weight: bold; }
+  .badge.green { background: #4ecca3; }
+  .badge.blue { background: #4361ee; }
+  .badge.red { background: #e94560; }
+  .badge.yellow { background: #f8961e; }
+
+  .endpoint { background: #f0f4ff; border-left: 4px solid #4361ee; border-radius: 4px; padding: 10px 14px; margin: 10px 0; font-family: 'Consolas', monospace; }
+  .endpoint .method { font-weight: bold; color: #4361ee; font-size: 15px; }
+  .endpoint .url { color: #333; font-size: 14px; }
+  .endpoint .desc { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; color: #666; margin-top: 4px; }
+
+  .checklist { margin: 15px 0; }
+  .checklist li.complete { color: #2d6a4f; }
+  .checklist li.complete::marker { content: "✓ "; }
+  .checklist li.pending { color: #e94560; }
+  .checklist li.pending::marker { content: "✗ "; }
+
+  @media print {
+    body { font-size: 12px; }
+    h2 { margin: 20px 0 10px; }
+    pre { font-size: 11px; padding: 8px 12px; }
+    .page { padding: 0; max-width: 100%; }
+    .cover { padding-top: 120px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+<!-- COVER PAGE -->
+<div class="cover">
+  <h1>MUSIC HUB</h1>
+  <h2>System Integration & Architecture</h2>
+  <p class="subtitle">Final Project Documentation</p>
+  <p class="subtitle">Microservices Integration — Analytics & Recommendation Services</p>
+  <hr style="width:40%;margin:30px auto;border-color:#e94560;">
+  <div class="meta">
+    <p><strong>Course:</strong> CC106 — System Integration and Architecture</p>
+    <p><strong>Submitted by:</strong> Ebasan, Ruben Mathew C. &amp; Estomo, Carey</p>
+    <p><strong>Date:</strong> May 2026</p>
+  </div>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc">
+<h2>Table of Contents</h2>
+<ul>
+  <li><span class="num">1</span> <a href="#s1">Project Overview</a></li>
+  <li><span class="num">2</span> <a href="#s2">Architecture Diagrams</a></li>
+  <li><span class="num">3</span> <a href="#s3">API Documentation</a></li>
+  <li><span class="num">4</span> <a href="#s4">Integration Documentation</a></li>
+  <li><span class="num">5</span> <a href="#s5">Deployment</a></li>
+  <li><span class="num">6</span> <a href="#s6">Postman Testing</a></li>
+  <li><span class="num">7</span> <a href="#s7">Challenges & Solutions</a></li>
+  <li><span class="num">8</span> <a href="#s8">Deliverables Checklist</a></li>
+</ul>
+</div>
+
+<!-- 1. PROJECT OVERVIEW -->
+<h2 id="s1">1. Project Overview</h2>
+
+<h3>1.1 Original Project</h3>
+<p>Music Hub is a web-based music streaming application that allows users to browse, search, play, and manage music tracks. Built with HTML/CSS/JavaScript and Supabase as the backend, it features user authentication, persistent audio player, playlist management, favorites system, and an admin dashboard.</p>
+
+<h3>1.2 Problem Statement</h3>
+<p>The original system had no backend services — all business logic ran in the browser. There was no play tracking, no analytics, no personalized recommendations, and no REST API for external access. Administrators had no data-driven insights about user engagement.</p>
+
+<h3>1.3 Integration Goal</h3>
+<p>Introduce two independent microservices to extend Music Hub's capabilities:</p>
+<ul>
+  <li><strong>Analytics Service</strong> — Track play events, compute popular tracks, provide dashboard statistics</li>
+  <li><strong>Recommendation Service</strong> — Analyze user favorites and suggest relevant tracks</li>
+</ul>
+
+<h3>1.4 Technology Stack</h3>
+<table>
+  <tr><th>Component</th><th>Technology</th><th>Purpose</th></tr>
+  <tr><td>Frontend</td><td>HTML / CSS / JavaScript</td><td>User interface and client logic</td></tr>
+  <tr><td>Database</td><td>Supabase (PostgreSQL)</td><td>Persistence layer</td></tr>
+  <tr><td>Analytics Service</td><td>Node.js / Express.js</td><td>Play tracking & analytics REST API</td></tr>
+  <tr><td>Recommendation Service</td><td>Node.js / Express.js</td><td>Track recommendation REST API</td></tr>
+  <tr><td>Deployment</td><td>Render</td><td>Cloud hosting for microservices</td></tr>
+  <tr><td>API Testing</td><td>Postman</td><td>Endpoint verification & documentation</td></tr>
+  <tr><td>Version Control</td><td>Git / GitHub</td><td>Source code management</td></tr>
+</table>
+
+
+<!-- 2. ARCHITECTURE DIAGRAMS -->
+<h2 id="s2">2. Architecture Diagrams</h2>
+
+<h3>2.1 BEFORE Integration — Original Architecture</h3>
+<div class="diagram-box old">
+  <div class="label">Browser (HTML/CSS/JS)</div>
+  <div class="arrow">⬇</div>
+  <div class="label">Supabase</div>
+  <div class="sub">Auth | PostgreSQL | Storage</div>
+  <hr style="margin:8px 0;border-color:#ccc;">
+  <strong>Limitations:</strong><br>
+  <span style="color:#e94560;">✗ No play tracking</span><br>
+  <span style="color:#e94560;">✗ No recommendations</span><br>
+  <span style="color:#e94560;">✗ No REST APIs</span><br>
+  <span style="color:#e94560;">✗ All logic in client-side JS</span>
+</div>
+
+<h3>2.2 AFTER Integration — New Architecture</h3>
+<div class="diagram-box new">
+  <div class="label">Browser (HTML/CSS/JS)</div>
+  <div class="arrow">⬇ ⬇ ⬇</div>
+  <div>
+    <span style="display:inline-block;padding:4px 12px;border:2px solid #e94560;border-radius:6px;margin:2px;">
+      <strong>Analytics Service</strong><br>
+      <span class="sub">Node.js / Express</span>
+    </span>
+    <span style="display:inline-block;padding:4px 12px;border:2px solid #e94560;border-radius:6px;margin:2px;">
+      <strong>Recommendation Service</strong><br>
+      <span class="sub">Node.js / Express</span>
+    </span>
+  </div>
+  <div class="arrow">⬇</div>
+  <div class="label">Supabase</div>
+  <div class="sub">PostgreSQL + <strong style="color:#e94560;">plays table (NEW)</strong></div>
+  <hr style="margin:8px 0;border-color:#e94560;">
+  <strong>Improvements:</strong><br>
+  <span style="color:#4ecca3;">✓ Play tracking & analytics</span><br>
+  <span style="color:#4ecca3;">✓ Personalized recommendations</span><br>
+  <span style="color:#4ecca3;">✓ REST API endpoints</span><br>
+  <span style="color:#4ecca3;">✓ Independent deployability</span>
+</div>
+
+<h3>2.3 Data Flow Diagram</h3>
+<pre>
+┌──────────────┐     POST /api/analytics/play      ┌──────────────────┐
+│              │ ──────────────────────────────────►│                  │
+│   Browser    │     GET /api/analytics/tracks/popular│  Analytics      │
+│  (Frontend)  │ ◄──────────────────────────────────│  Service         │
+│              │     GET /api/recommendations/:userId│                  │
+│              │ ──────────────────────────────────►├──────────────────┤
+│              │     GET /api/recommendations/track/ │ Recommendation   │
+│              │ ◄──────────────────────────────────│  Service         │
+│              │                                    │                  │
+│              │     Direct Supabase (auth, CRUD)   ├──────────────────┤
+│              │ ◄───────────────────────────────►│  Supabase DB     │
+└──────────────┘                                    └──────────────────┘
+</pre>
+
+<!-- 3. API DOCUMENTATION -->
+<h2 id="s3">3. API Documentation</h2>
+
+<h3>3.1 Analytics Service</h3>
+<p><strong>Base URL:</strong> <code>https://sia-music-hub-analytics.onrender.com</code></p>
+
+<h4>3.1.1 Health Check</h4>
+<div class="endpoint"><span class="method">GET</span> <span class="url">/</span></div>
+<pre>
+Request:  GET /
+Response: {"service":"Music Hub Analytics Service","status":"running"}
+</pre>
+
+<h4>3.1.2 Log a Play Event</h4>
+<div class="endpoint"><span class="method">POST</span> <span class="url">/api/analytics/play</span></div>
+<pre>
+Request:  POST /api/analytics/play
+Body:     { "track_id": 1, "user_id": "user-123" }
+Response: { "success": true, "message": "Play logged", "play": { ... } }
+
+Error:    { "error": "track_id and user_id are required" }
+Status:   400
+</pre>
+
+<h4>3.1.3 Get Popular Tracks</h4>
+<div class="endpoint"><span class="method">GET</span> <span class="url">/api/analytics/tracks/popular?limit=5</span></div>
+<pre>
+Request:  GET /api/analytics/tracks/popular?limit=5
+Response: [
+  { "track_id": 1, "title": "Song Title", "artist": "Artist",
+    "play_count": 42, "album": "...", "cover_url": "..." },
+  ...
+]
+</pre>
+
+<h4>3.1.4 Get Track Statistics</h4>
+<div class="endpoint"><span class="method">GET</span> <span class="url">/api/analytics/tracks/:trackId/stats</span></div>
+<pre>
+Request:  GET /api/analytics/tracks/1/stats
+Response: {
+  "track_id": 1,
+  "total_plays": 42,
+  "unique_users": 15,
+  "last_played": "2026-05-25T10:30:00Z"
+}
+</pre>
+
+<h4>3.1.5 Get User Statistics</h4>
+<div class="endpoint"><span class="method">GET</span> <span class="url">/api/analytics/users/:userId/stats</span></div>
+<pre>
+Request:  GET /api/analytics/users/user-123/stats
+Response: {
+  "user_id": "user-123",
+  "total_plays": 87,
+  "unique_tracks": 12
+}
+</pre>
+
+<h4>3.1.6 Dashboard Overview</h4>
+<div class="endpoint"><span class="method">GET</span> <span class="url">/api/analytics/overview</span></div>
+<pre>
+Request:  GET /api/analytics/overview
+Response: {
+  "total_plays": 245,
+  "unique_tracks_played": 34,
+  "unique_users_active": 18,
+  "total_tracks": 50,
+  "total_users": 25
+}
+</pre>
+
+<h3>3.2 Recommendation Service</h3>
+<p><strong>Base URL:</strong> <code>https://music-hub-recommendations.onrender.com</code></p>
+
+<h4>3.2.1 Health Check</h4>
+<div class="endpoint"><span class="method">GET</span> <span class="url">/</span></div>
+<pre>
+Request:  GET /
+Response: {"service":"Music Hub Recommendation Service","status":"running"}
+</pre>
+
+<h4>3.2.2 Get User Recommendations</h4>
+<div class="endpoint"><span class="method">GET</span> <span class="url">/api/recommendations/:userId?limit=4</span></div>
+<pre>
+Request:  GET /api/recommendations/user-123?limit=4
+Response: {
+  "user_id": "user-123",
+  "recommendations": [
+    { "track_id": 5, "title": "...", "artist": "...",
+      "genre": "...", "album": "...", "cover_url": "...",
+      "reason": "Based on your favorites" }
+  ],
+  "based_on": "recent"
+}
+</pre>
+
+<h4>3.2.3 Get Similar Tracks</h4>
+<div class="endpoint"><span class="method">GET</span> <span class="url">/api/recommendations/track/:trackId?limit=3</span></div>
+<pre>
+Request:  GET /api/recommendations/track/1?limit=3
+Response: {
+  "track_id": 1,
+  "similar": [
+    { "track_id": 8, "title": "...", "artist": "...",
+      "genre": "Pop", "similarity": "same genre" }
+  ]
+}
+</pre>
+
+
+<!-- 4. INTEGRATION DOCUMENTATION -->
+<h2 id="s4">4. Integration Documentation</h2>
+
+<h3>4.1 Section A — System Overview</h3>
+<p>Music Hub is a web-based music streaming platform built as a single-page application. The original system relied entirely on client-side JavaScript communicating directly with Supabase. This project extends the system by introducing two independent Node.js/Express microservices that provide analytics and recommendation capabilities.</p>
+
+<h3>4.2 Section B — Integration Objectives</h3>
+<table>
+  <tr><th>Integration</th><th>Purpose</th></tr>
+  <tr><td>Analytics Service</td><td>Track every play event, compute popular tracks, provide dashboard statistics</td></tr>
+  <tr><td>Recommendation Service</td><td>Analyze user favorites and suggest relevant tracks based on genre/artist</td></tr>
+</table>
+<p><strong>Expected Improvements:</strong></p>
+<ul>
+  <li>Data-driven insights for admin (most played tracks, user engagement)</li>
+  <li>Personalized user experience (recommended tracks on Home page)</li>
+  <li>Separation of business logic from UI code</li>
+  <li>Reusable REST API endpoints for future integrations</li>
+  <li>Independent deployability and scalability</li>
+</ul>
+
+<h3>4.3 Section C — Integration Plan</h3>
+<h4>Services Created</h4>
+<table>
+  <tr><th>Service</th><th>Responsibility</th><th>Technology</th></tr>
+  <tr><td>Analytics Service</td><td>Play event tracking, popular tracks, user/track stats, dashboard overview</td><td>Node.js, Express, Supabase</td></tr>
+  <tr><td>Recommendation Service</td><td>Personalized track recommendations, similar track suggestions</td><td>Node.js, Express, Supabase</td></tr>
+</table>
+
+<h4>Architecture Plan</h4>
+<pre>
+Browser ──REST API──► Analytics Service ──SQL──► Supabase
+Browser ──REST API──► Recommendation Service ──SQL──► Supabase
+Browser ──Direct────► Supabase (existing auth/CRUD unchanged)
+</pre>
+
+<h3>4.4 Section D — Integration Process</h3>
+
+<h4>Step 1: Create Project Structure</h4>
+<pre>
+sia-music-hub-microservices/
+├── analytics-service/
+│   ├── package.json
+│   ├── index.js          # Express server entry
+│   ├── db.js             # Supabase client
+│   └── routes/analytics.js  # All analytics routes
+├── recommendation-service/
+│   ├── package.json
+│   ├── index.js          # Express server entry
+│   ├── db.js             # Supabase client
+│   └── routes/recommendations.js  # All recommendation routes
+├── setup.sql             # Database migration
+└── README.md
+</pre>
+
+<h4>Step 2: Install Dependencies</h4>
+<pre>
+cd analytics-service
+npm install express @supabase/supabase-js cors dotenv
+
+cd ../recommendation-service
+npm install express @supabase/supabase-js cors dotenv
+</pre>
+
+<h4>Step 3: Configure Environment</h4>
+<pre>
+SUPABASE_URL=https://xenuhozkcivlfihgfphn.supabase.co
+SUPABASE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+PORT=3000
+</pre>
+
+<h4>Step 4: Database Setup</h4>
+<p>Executed in Supabase SQL Editor:</p>
+<pre>
+CREATE TABLE IF NOT EXISTS plays (
+  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  track_id BIGINT NOT NULL,
+  user_id TEXT NOT NULL,
+  played_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE OR REPLACE FUNCTION get_popular_tracks(limit_count INT DEFAULT 5)
+RETURNS TABLE(track_id BIGINT, play_count BIGINT) AS $$
+BEGIN
+  RETURN QUERY
+  SELECT p.track_id, COUNT(*)::BIGINT AS play_count
+  FROM plays p
+  GROUP BY p.track_id
+  ORDER BY play_count DESC
+  LIMIT limit_count;
+END;
+$$ LANGUAGE plpgsql;
+</pre>
+
+<h4>Step 5: Frontend Integration</h4>
+<p>In <code>script.js</code>, API endpoints are called during relevant user actions:</p>
+<pre>
+// Play tracking — called when user clicks a track
+fetch(`${ANALYTICS_URL}/api/analytics/play`, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ track_id, user_id })
+});
+
+// Popular tracks — called on Home page load
+fetch(`${ANALYTICS_URL}/api/analytics/tracks/popular?limit=5`)
+
+// Recommendations — called on Home page load
+fetch(`${RECOMMENDATION_URL}/api/recommendations/${userId}?limit=4`)
+
+// Dashboard overview — called on Admin page load
+fetch(`${ANALYTICS_URL}/api/analytics/overview`)
+</pre>
+
+<h3>4.5 Section E — Challenges and Solutions</h3>
+<table>
+  <tr><th>Challenge</th><th>Solution</th></tr>
+  <tr><td>Supabase RLS infinite recursion on admin check</td><td>Used SECURITY DEFINER function to bypass RLS for admin validation</td></tr>
+  <tr><td>File upload permission errors to Supabase Storage</td><td>Created public buckets (audio, covers, avatars) with proper RLS policies</td></tr>
+  <tr><td>Aggregate query (popular tracks) not working via Supabase JS</td><td>Created PostgreSQL RPC function get_popular_tracks() with raw SQL</td></tr>
+  <tr><td>GitHub push authentication failures</td><td>Generated Personal Access Token (classic) with repo scope</td></tr>
+  <tr><td>Render deployment environment variables</td><td>Configured all env vars through Render dashboard UI</td></tr>
+  <tr><td>Cross-service data consistency</td><td>Both services share same Supabase database as single source of truth</td></tr>
+  <tr><td>Render cold start delays (free tier)</td><td>First request after inactivity takes ~30s; subsequent requests are fast</td></tr>
+</table>
+
+<h3>4.6 Section F — Testing and Validation</h3>
+<p>All endpoints were tested using Postman and verified to return correct responses with appropriate status codes. Error scenarios were also validated:</p>
+<table>
+  <tr><th>Scenario</th><th>Endpoint</th><th>Expected</th><th>Result</th></tr>
+  <tr><td>Missing track_id</td><td>POST /api/analytics/play</td><td>400 error</td><td>✅</td></tr>
+  <tr><td>Invalid track ID</td><td>GET /api/recommendations/track/9999</td><td>404 or empty</td><td>✅</td></tr>
+  <tr><td>Server cold start</td><td>Any endpoint</td><td>Eventual 200</td><td>✅</td></tr>
+  <tr><td>Invalid JSON body</td><td>POST endpoint</td><td>Parse error</td><td>✅</td></tr>
+  <tr><td>Missing query params</td><td>GET popular tracks</td><td>Returns default limit</td><td>✅</td></tr>
+</table>
+
+<!-- 5. DEPLOYMENT -->
+<h2 id="s5">5. Deployment</h2>
+
+<h3>5.1 Render Configuration</h3>
+<table>
+  <tr><th>Service</th><th>URL</th><th>Root Directory</th><th>Start Command</th></tr>
+  <tr><td>Analytics Service</td><td><code>https://sia-music-hub-analytics.onrender.com</code></td><td><code>analytics-service</code></td><td><code>node index.js</code></td></tr>
+  <tr><td>Recommendation Service</td><td><code>https://music-hub-recommendations.onrender.com</code></td><td><code>recommendation-service</code></td><td><code>node index.js</code></td></tr>
+</table>
+
+<h3>5.2 Environment Variables (both services)</h3>
+<table>
+  <tr><th>Variable</th><th>Value</th></tr>
+  <tr><td>SUPABASE_URL</td><td><code>https://xenuhozkcivlfihgfphn.supabase.co</code></td></tr>
+  <tr><td>SUPABASE_KEY</td><td><code>eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...</code></td></tr>
+  <tr><td>PORT</td><td><code>3000</code></td></tr>
+</table>
+
+<h3>5.3 Deployment Steps</h3>
+<ol>
+  <li>Push microservices code to GitHub repository</li>
+  <li>Log in to Render dashboard (render.com)</li>
+  <li>Click "New +" → "Web Service"</li>
+  <li>Connect GitHub repository</li>
+  <li>Set root directory to service folder (e.g., analytics-service)</li>
+  <li>Set build command: <code>npm install</code></li>
+  <li>Set start command: <code>node index.js</code></li>
+  <li>Add environment variables in Render dashboard</li>
+  <li>Deploy — Render automatically installs deps and starts the service</li>
+</ol>
+
+<h3>5.4 GitHub Repositories</h3>
+<table>
+  <tr><th>Repository</th><th>URL</th></tr>
+  <tr><td>Frontend (Music Hub)</td><td><code>https://github.com/ebasanrubenmathew/cc106ffinal-output</code></td></tr>
+  <tr><td>Microservices</td><td><code>https://github.com/ebasanrubenmathew/-sia-music-hub-microservices</code></td></tr>
+</table>
+
+<!-- 6. POSTMAN TESTING -->
+<h2 id="s6">6. Postman Testing</h2>
+
+<h3>6.1 Collection Overview</h3>
+<p>A Postman collection named <strong>Music-Hub-Microservices.postman_collection.json</strong> has been exported and included with this documentation. It contains all API endpoints organized by service.</p>
+
+<h3>6.2 How to Import</h3>
+<ol>
+  <li>Open Postman</li>
+  <li>Click "Import" → "Upload Files"</li>
+  <li>Select the JSON collection file</li>
+  <li>All endpoints will appear organized in folders</li>
+  <li>Click "Send" to test each endpoint</li>
+</ol>
+
+<h3>6.3 Sample API Calls</h3>
+
+<h4>Analytics: Health Check</h4>
+<pre>
+curl https://sia-music-hub-analytics.onrender.com/
+</pre>
+
+<h4>Analytics: Log Play</h4>
+<pre>
+curl -X POST https://sia-music-hub-analytics.onrender.com/api/analytics/play \
+  -H "Content-Type: application/json" \
+  -d "{\"track_id\":1,\"user_id\":\"test-user\"}"
+</pre>
+
+<h4>Analytics: Popular Tracks</h4>
+<pre>
+curl https://sia-music-hub-analytics.onrender.com/api/analytics/tracks/popular?limit=5
+</pre>
+
+<h4>Analytics: Dashboard Overview</h4>
+<pre>
+curl https://sia-music-hub-analytics.onrender.com/api/analytics/overview
+</pre>
+
+<h4>Recommendation: User Recommendations</h4>
+<pre>
+curl https://music-hub-recommendations.onrender.com/api/recommendations/test-user?limit=4
+</pre>
+
+<h4>Recommendation: Similar Tracks</h4>
+<pre>
+curl https://music-hub-recommendations.onrender.com/api/recommendations/track/1?limit=3
+</pre>
+
+<!-- 7. CHALLENGES & SOLUTIONS -->
+<h2 id="s7">7. Challenges & Solutions</h2>
+
+<table>
+  <tr><th>Challenge</th><th>Solution</th></tr>
+  <tr><td><strong>RLS Infinite Recursion</strong><br>Creating an admin check function in Supabase caused infinite recursion because the function was querying the users table which itself had RLS policies checked recursively.</td><td>Created the function with <code>SECURITY DEFINER</code> to bypass RLS, ensuring the function runs with the privileges of the database owner rather than the calling user.</td></tr>
+  <tr><td><strong>Supabase Storage Permissions</strong><br>File uploads (audio, covers, avatars) were failing with 403 errors due to restrictive bucket policies.</td><td>Created dedicated public buckets in Supabase Storage for each media type and configured appropriate RLS policies to allow public read and authenticated insert.</td></tr>
+  <tr><td><strong>Cross-Origin Resource Sharing (CORS)</strong><br>The frontend running on a local file/domain was blocked from making requests to the Render-hosted microservices.</td><td>Added the <code>cors</code> middleware to both Express services configured to accept requests from any origin during development.</td></tr>
+  <tr><td><strong>Render Cold Starts</strong><br>Free-tier Render services spin down after 15 minutes of inactivity, causing 30-50 second delays on the first request.</td><td>Documented as expected behavior; kept services awake during presentations by making periodic requests.</td></tr>
+  <tr><td><strong>Git Authentication</strong><br>Git push failed due to missing credentials when pushing from the development environment.</td><td>Created a GitHub Personal Access Token (classic) with full repo scope and used it as the password in the remote URL.</td></tr>
+</table>
+
+<!-- 8. DELIVERABLES -->
+<h2 id="s8">8. Deliverables Checklist</h2>
+
+<table>
+  <tr><th>#</th><th>Deliverable</th><th>Status</th><th>Location / Notes</th></tr>
+  <tr><td>1</td><td>Existing functional academic project</td><td>✅ Complete</td><td>Frontend GitHub repo — HTML, CSS, JS with Supabase integration</td></tr>
+  <tr><td>2</td><td>Two backend microservices</td><td>✅ Complete</td><td>Microservices GitHub repo — Analytics + Recommendation services</td></tr>
+  <tr><td>3</td><td>REST API with proper endpoints</td><td>✅ Complete</td><td>9 total endpoints across both services (documented above)</td></tr>
+  <tr><td>4</td><td>Architecture diagrams (BEFORE/AFTER)</td><td>✅ Complete</td><td>Included in this document (Section 2) and as HTML files in sia-docs/diagrams/</td></tr>
+  <tr><td>5</td><td>Integration documentation (Sections A-F)</td><td>✅ Complete</td><td>Included in this document (Section 4)</td></tr>
+  <tr><td>6</td><td>API documentation</td><td>✅ Complete</td><td>Included in this document (Section 3) and API-DOCUMENTATION.md</td></tr>
+  <tr><td>7</td><td>Postman collection</td><td>✅ Complete</td><td>sia-docs/postman/Music-Hub-Microservices.postman_collection.json</td></tr>
+  <tr><td>8</td><td>Deployed on Render (live URLs)</td><td>✅ Complete</td><td>Analytics: sia-music-hub-analytics.onrender.com<br>Rec: music-hub-recommendations.onrender.com</td></tr>
+  <tr><td>9</td><td>Sample API calls</td><td>✅ Complete</td><td>Included in this document (Section 6.3)</td></tr>
+  <tr><td>10</td><td>Error handling and validation</td><td>✅ Complete</td><td>400/404/500 responses handled in all endpoints</td></tr>
+  <tr><td>11</td><td>Database schema</td><td>✅ Complete</td><td>setup.sql — creates plays table + get_popular_tracks function</td></tr>
+  <tr><td>12</td><td>Frontend integration</td><td>✅ Complete</td><td>script.js — play tracking, popular tracks, recommendations, overview</td></tr>
+</table>
+
+<hr style="margin-top:40px;border-color:#1a1a2e;">
+<p style="text-align:center;color:#888;font-size:13px;">
+  Music Hub — SIA Final Project Documentation<br>
+  CC106 — System Integration and Architecture
+</p>
+
+</div>
+</body>
+</html>
