@@ -199,8 +199,11 @@ async function createPlaylist(userId, title, description) {
 }
 
 async function deletePlaylist(id) {
+  const { error: trackErr } = await sb.from('playlist_tracks').delete().eq('playlist_id', id);
+  if (trackErr) { alert(trackErr.message); return false; }
   const { error } = await sb.from('playlists').delete().eq('id', id);
-  if (error) alert(error.message);
+  if (error) { alert(error.message); return false; }
+  return true;
 }
 
 async function addTrackToPlaylist(playlistId, trackId, position) {
@@ -377,6 +380,17 @@ function initForgotPassword() {
   });
 }
 
+function renderSkeletonCards(count = 4) {
+  return Array.from({ length: count }, () =>
+    '<div class="card skeleton-card">' +
+      '<div class="skeleton-img"></div>' +
+      '<div class="skeleton-line"></div>' +
+      '<div class="skeleton-line-sm"></div>' +
+      '<div class="skeleton-line" style="width:40%"></div>' +
+    '</div>'
+  ).join('');
+}
+
 async function initHomePage() {
   const popularGrid = document.getElementById('popular-grid');
   const recommendedGrid = document.getElementById('recommended-grid');
@@ -387,10 +401,38 @@ async function initHomePage() {
   const session = await getSession();
   if (!session) return;
 
-  const tracks = await getTracks();
+  if (allGrid) allGrid.innerHTML = renderSkeletonCards(6);
+  if (popularGrid) popularGrid.innerHTML = renderSkeletonCards(4);
+  if (recommendedGrid) recommendedGrid.innerHTML = renderSkeletonCards(4);
+
+  const [tracks, profile, favs] = await Promise.all([
+    getTracks(),
+    getProfile(session.user.id).catch(() => null),
+    getFavorites(session.user.id).catch(() => []),
+  ]);
+
+  const welcomeName = document.getElementById('welcome-name');
+  if (welcomeName) {
+    if (profile?.full_name) {
+      welcomeName.textContent = profile.full_name;
+    } else {
+      welcomeName.textContent = session.user.email ? session.user.email.split('@')[0] : 'Music Lover';
+    }
+  }
+
+  const statsEl = document.getElementById('welcome-stats');
+  if (statsEl) {
+    statsEl.innerHTML =
+      '<div class="stat-chip"><span>🎵</span> ' + tracks.length + ' Tracks</div>' +
+      '<div class="stat-chip"><span>❤️</span> ' + favs.length + ' Favorites</div>';
+  }
+
   if (allGrid) {
     allGrid.innerHTML = tracks.length ? tracks.map(renderTrackCard).join('') : '<p>No tracks yet.</p>';
   }
+
+  const countBadge = document.getElementById('tracks-count');
+  if (countBadge) countBadge.textContent = tracks.length + (tracks.length === 1 ? ' track' : ' tracks');
 
   if (popularGrid) {
     try {
@@ -432,6 +474,142 @@ async function initFavoritesPage() {
   if (!session) return;
   const favs = await getFavorites(session.user.id);
   grid.innerHTML = favs.length ? favs.map(renderFavoriteCard).join('') : '<p>No favorites yet.</p>';
+  wireCardClicks();
+}
+
+function renderPlaylistCard(pl, trackCount) {
+  return `
+    <div class="pl-card" data-pl-id="${pl.id}">
+      <div class="pl-card-icon">📋</div>
+      <div class="pl-card-title">${pl.title}</div>
+      <div class="pl-card-meta">${trackCount} ${trackCount === 1 ? 'track' : 'tracks'}</div>
+      <div class="pl-card-actions">
+        <button class="pl-view-btn pl-view-playlist" data-pl-id="${pl.id}">View</button>
+        <button class="pl-del-btn pl-del-playlist" data-pl-id="${pl.id}">Delete</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderPlaylistTrackCard(pt) {
+  const t = pt.tracks;
+  if (!t) return '';
+  const artistName = t.artists?.name || 'Unknown Artist';
+  return `
+    <article class="card" data-track-id="${t.id}" data-title="${t.title}" data-artist="${artistName}">
+      <a class="card-link" href="Musicplay.html?id=${t.id}">
+        <img src="${t.cover_url || 'default.jpg'}" alt="${t.title}" />
+        <div class="card-title">${t.title}<br/><span class="card-sub">${artistName}</span></div>
+      </a>
+      <div style="display:flex;gap:8px;margin-top:6px;">
+        <button class="play-btn card-play-btn" data-track-id="${t.id}">▶ Play</button>
+        <button class="pl-remove-track-btn" data-pl-id="${pt.playlist_id}" data-track-id="${t.id}">✕ Remove</button>
+      </div>
+    </article>
+  `;
+}
+
+async function initPlaylistPage() {
+  const listGrid = document.getElementById('pl-list-grid');
+  const detailGrid = document.getElementById('pl-detail-grid');
+  const listPanel = document.getElementById('pl-list-panel');
+  const detailPanel = document.getElementById('pl-detail-panel');
+  const backRow = document.getElementById('pl-back-row');
+  const detailTitle = document.getElementById('pl-detail-title');
+  const createBtn = document.getElementById('pl-create-btn');
+  const backBtn = document.getElementById('pl-back-btn');
+  if (!listGrid) return;
+  const session = await getSession();
+  if (!session) return;
+
+  let currentPlaylistId = null;
+
+  async function loadPlaylists() {
+    listGrid.innerHTML = renderSkeletonCards(4);
+    const playlists = await getPlaylists(session.user.id);
+    if (!playlists.length) {
+      listGrid.innerHTML = '<div class="pl-empty">No playlists yet. Create your first one!</div>';
+      return;
+    }
+    const rows = await Promise.all(playlists.map(async (pl) => {
+      const { count } = await sb.from('playlist_tracks').select('id', { count: 'exact', head: true }).eq('playlist_id', pl.id);
+      return renderPlaylistCard(pl, count || 0);
+    }));
+    listGrid.innerHTML = rows.join('');
+
+    listGrid.querySelectorAll('.pl-view-playlist').forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        const plId = +btn.dataset.plId;
+        currentPlaylistId = plId;
+        await loadDetail(plId);
+      });
+    });
+
+    listGrid.querySelectorAll('.pl-del-playlist').forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        const plId = +btn.dataset.plId;
+        if (!confirm('Delete this playlist?')) return;
+        const ok = await deletePlaylist(plId);
+        if (ok) {
+          showToast('Playlist deleted');
+          await loadPlaylists();
+        }
+      });
+    });
+  }
+
+  async function loadDetail(plId) {
+    detailGrid.innerHTML = renderSkeletonCards(4);
+    const playlist = await getPlaylists(session.user.id).then(pls => pls.find(p => p.id === plId));
+    if (!playlist) { showToast('Playlist not found', 'error'); return; }
+    const tracks = await getPlaylistTracks(plId);
+    detailTitle.textContent = playlist.title + ' (' + tracks.length + ' tracks)';
+    if (tracks.length) {
+      detailGrid.innerHTML = tracks.map(renderPlaylistTrackCard).join('');
+    } else {
+      detailGrid.innerHTML = '<div class="pl-empty">This playlist is empty.</div>';
+    }
+
+    detailGrid.querySelectorAll('.pl-remove-track-btn').forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        const trackId = +btn.dataset.trackId;
+        await removeTrackFromPlaylist(plId, trackId);
+        showToast('Removed from playlist');
+        btn.closest('.card')?.remove();
+        const remaining = detailGrid.querySelectorAll('.card').length;
+        detailTitle.textContent = playlist.title + ' (' + remaining + ' tracks)';
+        if (!remaining) {
+          detailGrid.innerHTML = '<div class="pl-empty">This playlist is empty.</div>';
+        }
+      });
+    });
+
+    wireCardClicks();
+    listPanel.style.display = 'none';
+    detailPanel.style.display = '';
+    backRow.style.display = '';
+  }
+
+  createBtn.addEventListener('click', async () => {
+    const title = prompt('Playlist name:');
+    if (title) {
+      await createPlaylist(session.user.id, title, '');
+      showToast('Playlist created');
+      await loadPlaylists();
+    }
+  });
+
+  backBtn.addEventListener('click', () => {
+    detailPanel.style.display = 'none';
+    listPanel.style.display = '';
+    backRow.style.display = 'none';
+    currentPlaylistId = null;
+  });
+
+  await loadPlaylists();
   wireCardClicks();
 }
 
@@ -920,6 +1098,7 @@ function createPlayerBar() {
           '<button id="bar-vol-btn" class="bar-btn">🔊</button>' +
           '<input id="bar-vol" class="bar-volume" type="range" min="0" max="1" step="0.05" value="1" />' +
         '</div>' +
+        '<button id="bar-close" class="bar-close-btn" title="Close player">✕</button>' +
       '</div>' +
     '</div>';
 
@@ -946,19 +1125,40 @@ function restorePlayer() {
   document.getElementById('bar-title').textContent = state.track.title;
   document.getElementById('bar-artist').textContent = state.track.artists?.name || '';
   document.getElementById('bar-dur').textContent = state.duration || '0:00';
-  if (state.playing) {
-    audio.src = state.track.audio_url;
-    audio.currentTime = state.currentTime || 0;
-  audio.play().catch(() => {});
+  const resumeTime = state.currentTime || 0;
+  audio.src = state.track.audio_url;
+  audio.load();
+  function onReady() {
+    audio.removeEventListener('loadedmetadata', onReady);
+    audio.removeEventListener('canplay', onReady);
+    if (resumeTime > 0 && resumeTime < (audio.duration || Infinity)) {
+      audio.currentTime = resumeTime;
+    }
+    if (state.playing) {
+      audio.play().catch(() => {});
+    }
+  }
+  audio.addEventListener('loadedmetadata', onReady);
+  audio.addEventListener('canplay', onReady);
   getSession().then(session => {
-    if (session && track.id) {
+    if (session && currentTrackData.id) {
       fetch(`${ANALYTICS_URL}/api/analytics/play`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ track_id: track.id, user_id: session.user.id }),
+        body: JSON.stringify({ track_id: currentTrackData.id, user_id: session.user.id }),
       }).catch(() => {});
     }
   });
-  }
+}
+
+function closePlayer() {
+  const audio = document.getElementById('persistent-audio');
+  if (audio) { audio.pause(); audio.src = ''; }
+  const bar = document.getElementById('persistent-player');
+  if (bar) bar.style.display = 'none';
+  currentTrackData = null;
+  currentQueue = [];
+  currentQueueIndex = -1;
+  localStorage.removeItem(PLAYER_KEY);
 }
 
 function wirePlayer() {
@@ -983,6 +1183,8 @@ function wirePlayer() {
   function updatePlayBtn() {
     if (!playBtn) return;
     playBtn.textContent = audio.paused ? '▶' : '❚❚';
+    const cover = document.getElementById('bar-cover');
+    if (cover) cover.classList.toggle('playing', !audio.paused);
   }
 
   if (playBtn) {
@@ -1076,8 +1278,13 @@ function wirePlayer() {
     });
   }
 
+  const closeBtn = document.getElementById('bar-close');
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closePlayer);
+  }
+
   setInterval(() => {
-    if (audio.src && !audio.paused) {
+    if (audio.src) {
       savePS({
         track: currentTrackData,
         queue: currentQueue,
@@ -1087,7 +1294,7 @@ function wirePlayer() {
         duration: durEl ? durEl.textContent : '0:00'
       });
     }
-  }, 5000);
+  }, 2000);
 }
 
 function playTrack(track, queue, index) {
@@ -1169,6 +1376,14 @@ function wireCardClicks() {
         btn.classList.remove('faved');
         btn.textContent = '♡';
         showToast('Removed from favorites', 'info');
+        const card = btn.closest('.card');
+        if (card && location.pathname.includes('favorite')) {
+          card.remove();
+          const grid = document.querySelector('.favorites-panel .cards-grid');
+          if (grid && !grid.querySelector('.card')) {
+            grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:40px 20px;color:rgba(244,235,228,0.5);">No favorites yet.</p>';
+          }
+        }
       } else {
         await addFavorite(session.user.id, +btn.dataset.trackId);
         btn.classList.add('faved');
@@ -1283,6 +1498,22 @@ async function initConfirmPage() {
   }
 }
 
+/* ====================== SAVE ON NAVIGATION ====================== */
+
+window.addEventListener('beforeunload', () => {
+  const audio = document.getElementById('persistent-audio');
+  if (audio && audio.src && currentTrackData) {
+    savePS({
+      track: currentTrackData,
+      queue: currentQueue,
+      index: currentQueueIndex,
+      playing: !audio.paused,
+      currentTime: audio.currentTime,
+      duration: document.getElementById('bar-dur')?.textContent || '0:00'
+    });
+  }
+});
+
 /* ====================== MAIN ====================== */
 
 (async () => {
@@ -1309,6 +1540,7 @@ async function initConfirmPage() {
   if (path === 'favorite.html') await initFavoritesPage();
   if (path === 'Profile.html') await initProfilePage();
   if (path === 'Musicplay.html') await initPlayerPage();
+  if (path === 'playlist.html') await initPlaylistPage();
 
   initSearch();
 })();

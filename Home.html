@@ -23,8 +23,7 @@
 
 		<div class="app-inner">
 			<aside class="sidebar">
-				<a class="nav-icon" href="Home.html" title="Home">
-					<!-- home svg -->
+				<a class="nav-icon active" href="Home.html" title="Home">
 					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 10.5L12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10.5z" stroke="#f4ebe4" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
 				</a>
 				<a class="nav-icon" href="Profile.html" title="Profile">
@@ -33,7 +32,7 @@
 				<a class="nav-icon" href="library.html" title="Library">
 					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="4" width="6" height="16" rx="1" stroke="#f4ebe4" stroke-width="1.2"/><rect x="15" y="4" width="6" height="11" rx="1" stroke="#f4ebe4" stroke-width="1.2"/></svg>
 				</a>
-				<a class="nav-icon" href="#" title="Playlists">
+				<a class="nav-icon" href="playlist.html" title="Playlists">
 					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h14" stroke="#f4ebe4" stroke-width="1.2" stroke-linecap="round"/><path d="M3 10h10" stroke="#f4ebe4" stroke-width="1.2" stroke-linecap="round"/><circle cx="19" cy="17" r="3" stroke="#f4ebe4" stroke-width="1.2"/></svg>
 				</a>
 				<a class="nav-icon" href="favorite.html" title="Favorites">
@@ -45,20 +44,55 @@
 			</aside>
 
 			<main class="content-area">
+				<div class="home-welcome">
+					<div class="welcome-greeting">
+						<span class="welcome-wave">👋</span>
+						<div>
+							<div class="welcome-text">Welcome back</div>
+							<div class="welcome-name" id="welcome-name">Music Lover</div>
+						</div>
+					</div>
+					<div class="welcome-stats" id="welcome-stats">
+						<div class="stat-chip"><span>🎵</span> Tracks</div>
+						<div class="stat-chip"><span>❤️</span> Favorites</div>
+					</div>
+				</div>
+
 				<div class="search-row">
+					<svg class="search-icon-pre" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="7" stroke="rgba(255,255,255,0.4)" stroke-width="2"/><path d="M16 16l5 5" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-linecap="round"/></svg>
 					<input id="global-search" class="search-input" placeholder="What do you want to listen to?" />
 				</div>
 
-				<section class="card-panel">
-					<h2 class="section-title" id="popular-title" style="display:none;">Popular Tracks</h2>
+				<section class="card-panel section-popular">
+					<div class="section-header">
+						<div class="section-header-left">
+							<div class="section-icon">🔥</div>
+							<h2 class="section-title" id="popular-title" style="display:none;">Popular Tracks</h2>
+						</div>
+						<span class="section-badge">Trending</span>
+					</div>
 					<div class="cards-grid" id="popular-grid"></div>
 				</section>
-				<section class="card-panel">
-					<h2 class="section-title" id="recommended-title" style="display:none;">Recommended for You</h2>
+
+				<section class="card-panel section-recommended">
+					<div class="section-header">
+						<div class="section-header-left">
+							<div class="section-icon">🎯</div>
+							<h2 class="section-title" id="recommended-title" style="display:none;">Recommended for You</h2>
+						</div>
+						<span class="section-badge">Personalized</span>
+					</div>
 					<div class="cards-grid" id="recommended-grid"></div>
 				</section>
-				<section class="card-panel">
-					<h2 class="section-title">All Tracks</h2>
+
+				<section class="card-panel section-all">
+					<div class="section-header">
+						<div class="section-header-left">
+							<div class="section-icon">📚</div>
+							<h2 class="section-title">All Tracks</h2>
+						</div>
+						<span class="section-count" id="tracks-count"></span>
+					</div>
 					<div class="cards-grid" id="all-tracks-grid"></div>
 				</section>
 			</main>

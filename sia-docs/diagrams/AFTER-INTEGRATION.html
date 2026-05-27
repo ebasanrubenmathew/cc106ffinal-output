@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AFTER Integration - Architecture Diagram</title>
+<style>
+  body { background: #1a1a2e; color: #fff; font-family: Arial, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 40px; }
+  h1 { color: #4ecca3; }
+  h2 { color: #aaa; font-weight: normal; }
+  .diagram { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 30px; }
+  .row { display: flex; gap: 30px; justify-content: center; flex-wrap: wrap; }
+  .box { background: #16213e; border: 2px solid #4361ee; border-radius: 12px; padding: 15px 25px; text-align: center; min-width: 200px; }
+  .box.green { border-color: #4ecca3; }
+  .box.orange { border-color: #e94560; }
+  .box.purple { border-color: #7209b7; }
+  .box-label { font-weight: bold; font-size: 1em; margin-bottom: 5px; }
+  .box-sub { font-size: 0.8em; color: #aaa; }
+  .box-endpoint { font-size: 0.75em; color: #4ecca3; margin-top: 4px; }
+  .arrow-down { font-size: 1.5em; color: #fff; margin: 2px 0; }
+  .arrow-right { font-size: 1.5em; color: #4ecca3; align-self: center; }
+  .section-title { color: #4361ee; margin-top: 30px; font-size: 1em; letter-spacing: 2px; }
+  .benefits { margin-top: 30px; background: #16213e; border-radius: 12px; padding: 20px 30px; max-width: 600px; }
+  .benefits h3 { color: #4ecca3; }
+  .benefits li { color: #4ecca3; margin: 8px 0; }
+  .legend { display: flex; gap: 20px; margin-top: 10px; font-size: 0.85em; }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .legend-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+</style>
+</head>
+<body>
+<h1>AFTER INTEGRATION</h1>
+<h2>Music Hub with Microservices</h2>
+
+<div class="legend">
+  <span class="legend-item"><span class="legend-dot" style="background:#4361ee;"></span> Existing</span>
+  <span class="legend-item"><span class="legend-dot" style="background:#e94560;"></span> New Microservices</span>
+  <span class="legend-item"><span class="legend-dot" style="background:#4ecca3;"></span> Database</span>
+</div>
+
+<div class="diagram">
+  <div class="box">
+    <div class="box-label">🌐 Browser (HTML/CSS/JS)</div>
+    <div class="box-sub">Home | Library | Musicplay | Admin | Profile</div>
+  </div>
+
+  <div class="arrow-down">⬇</div>
+
+  <div class="row">
+    <div class="box orange">
+      <div class="box-label">📊 Analytics Service</div>
+      <div class="box-sub">Node.js + Express</div>
+      <div class="box-endpoint">POST /api/analytics/play</div>
+      <div class="box-endpoint">GET /api/analytics/tracks/popular</div>
+      <div class="box-endpoint">GET /api/analytics/overview</div>
+    </div>
+
+    <div class="arrow-right">⟷</div>
+
+    <div class="box orange">
+      <div class="box-label">🎯 Recommendation Service</div>
+      <div class="box-sub">Node.js + Express</div>
+      <div class="box-endpoint">GET /api/recommendations/:userId</div>
+      <div class="box-endpoint">GET /api/recommendations/track/:trackId</div>
+    </div>
+
+    <div class="arrow-right">⟷</div>
+
+    <div class="box orange">
+      <div class="box-label">🔐 User Management Service</div>
+      <div class="box-sub">Node.js + Express</div>
+      <div class="box-endpoint">POST /api/users/register</div>
+      <div class="box-endpoint">POST /api/users/login</div>
+      <div class="box-endpoint">GET/PUT/DELETE /api/users/:id</div>
+    </div>
+
+    <div class="arrow-right">⟷</div>
+
+    <div class="box green">
+      <div class="box-label">☁️ Supabase</div>
+      <div class="box-sub">PostgreSQL Database</div>
+      <div class="box-endpoint">tracks | favorites | plays (NEW)</div>
+    </div>
+  </div>
+
+  <div class="arrow-down">⬇</div>
+
+  <div class="box purple">
+    <div class="box-label">🚀 Render Deployment</div>
+    <div class="box-sub">sia-music-hub-analytics.onrender.com</div>
+    <div class="box-sub">music-hub-recommendations.onrender.com</div>
+  </div>
+</div>
+
+<div class="benefits">
+  <h3>✅ Improvements</h3>
+  <ul>
+    <li>Play tracking and analytics (new plays table)</li>
+    <li>Personalized recommendations based on favorites/genre</li>
+    <li>Separation of concerns — 2 independent microservices</li>
+    <li>REST API endpoints for data access</li>
+    <li>Each service independently deployable on Render</li>
+    <li>Scales independently</li>
+  </ul>
+</div>
+</body>
+</html>

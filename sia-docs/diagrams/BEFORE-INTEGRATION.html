@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BEFORE Integration - Architecture Diagram</title>
+<style>
+  body { background: #1a1a2e; color: #fff; font-family: Arial, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 40px; }
+  h1 { color: #e94560; }
+  h2 { color: #aaa; font-weight: normal; }
+  .diagram { display: flex; flex-direction: column; align-items: center; gap: 20px; margin-top: 30px; }
+  .box { background: #16213e; border: 2px solid #e94560; border-radius: 12px; padding: 20px 40px; text-align: center; min-width: 250px; }
+  .box.green { border-color: #4ecca3; }
+  .box.blue { border-color: #4361ee; }
+  .box-label { font-weight: bold; font-size: 1.1em; margin-bottom: 5px; }
+  .box-sub { font-size: 0.85em; color: #aaa; }
+  .arrow { font-size: 2em; color: #e94560; }
+  .limitations { margin-top: 40px; background: #16213e; border-radius: 12px; padding: 20px 30px; max-width: 500px; }
+  .limitations h3 { color: #e94560; }
+  .limitations li { color: #ff6b6b; margin: 8px 0; }
+</style>
+</head>
+<body>
+<h1>BEFORE INTEGRATION</h1>
+<h2>Original Music Hub Architecture</h2>
+
+<div class="diagram">
+  <div class="box">
+    <div class="box-label">🌐 Browser (HTML/CSS/JS)</div>
+    <div class="box-sub">index.html | Home.html | Admin.html<br>script.js (all logic here)</div>
+  </div>
+
+  <div class="arrow">⬇</div>
+
+  <div class="box green">
+    <div class="box-label">☁️ Supabase</div>
+    <div class="box-sub">Auth | PostgreSQL | Storage</div>
+  </div>
+</div>
+
+<div class="limitations">
+  <h3>⚠ Current Limitations</h3>
+  <ul>
+    <li>No play tracking or analytics</li>
+    <li>No personalized recommendations</li>
+    <li>No separation of backend concerns</li>
+    <li>All business logic in client-side JavaScript</li>
+    <li>No REST API endpoints for external access</li>
+  </ul>
+</div>
+</body>
+</html>

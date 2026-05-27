@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Music Hub — SIA Final Defense</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #1a1a2e; }
+  .slide { display: none; min-height: 100vh; padding: 40px 60px; color: #fff; position: relative; overflow-y: auto; }
+  .slide.active { display: flex; flex-direction: column; justify-content: flex-start; }
+  .slide-num { position: fixed; bottom: 60px; right: 30px; color: #666; font-size: 14px; z-index: 50; }
+
+  h1 { font-size: 40px; font-weight: 800; margin-bottom: 10px; }
+  h2 { font-size: 30px; color: #e94560; margin-bottom: 14px; }
+  h3 { font-size: 20px; color: #4ecca3; margin-bottom: 10px; }
+  h4 { font-size: 16px; color: #ccc; margin-bottom: 6px; }
+
+  p { font-size: 17px; line-height: 1.5; color: #ddd; margin-bottom: 8px; }
+  ul { list-style: none; font-size: 17px; line-height: 1.8; }
+  li { padding: 2px 0; }
+  li::before { content: "▸ "; color: #4ecca3; font-weight: bold; }
+
+  .nav { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 12px; z-index: 100; background: rgba(26,26,46,0.9); padding: 8px 16px; border-radius: 30px; }
+  .nav button { background: #e94560; color: #fff; border: none; padding: 8px 20px; border-radius: 8px; font-size: 14px; cursor: pointer; font-weight: bold; }
+  .nav button:hover { background: #c73a52; }
+  .nav .dot { width: 12px; height: 12px; border-radius: 50%; background: #555; border: none; cursor: pointer; }
+  .nav .dot.active { background: #4ecca3; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 10px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-top: 10px; }
+  .card { background: #16213e; border-radius: 10px; padding: 16px 20px; border: 1px solid #333; }
+  .card h4 { color: #e94560; border-bottom: 2px solid #e94560; padding-bottom: 6px; margin-bottom: 8px; }
+  .card p { font-size: 14px; }
+
+  .badge { display: inline-block; background: #e94560; color: #fff; padding: 3px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; margin: 3px; }
+
+  .diagram { background: #16213e; border: 2px solid #4361ee; border-radius: 10px; padding: 14px; text-align: center; font-size: 16px; line-height: 2; margin-top: 10px; }
+  .diagram .arrow { color: #e94560; font-size: 22px; }
+
+  .endpoint { background: #0f3460; padding: 5px 12px; border-radius: 5px; font-family: 'Consolas', monospace; font-size: 13px; margin: 3px 0; }
+  .endpoint .method { color: #4ecca3; font-weight: bold; }
+
+  .code-block { background: #0d1b2a; border: 1px solid #333; border-radius: 6px; padding: 12px 16px; font-family: 'Consolas', monospace; font-size: 12px; line-height: 1.6; margin-top: 8px; overflow-x: auto; }
+  .code-block .comment { color: #666; }
+  .code-block .keyword { color: #e94560; }
+  .code-block .string { color: #4ecca3; }
+
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+  th, td { border: 1px solid #333; padding: 6px 12px; text-align: left; }
+  th { background: #e94560; color: #fff; font-weight: 600; font-size: 13px; }
+  td { background: #16213e; color: #ddd; }
+
+  .cover { text-align: center; padding-top: 12vh; flex: 1; }
+  .cover h1 { font-size: 56px; }
+  .cover h2 { color: #4ecca3; border: none; font-size: 28px; }
+  .cover .sub { color: #888; font-size: 18px; }
+  .cover .date { color: #666; font-size: 16px; margin-top: 30px; }
+
+  @media (max-width: 900px) {
+    .slide { padding: 20px 24px; }
+    h1 { font-size: 28px; }
+    h2 { font-size: 22px; }
+    p, li { font-size: 15px; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 10px; }
+    .cover h1 { font-size: 34px; }
+    .cover h2 { font-size: 22px; }
+    .cover { padding-top: 8vh; }
+    .nav { gap: 6px; padding: 6px 10px; }
+    .nav button { padding: 6px 12px; font-size: 12px; }
+    table { font-size: 12px; }
+    th, td { padding: 4px 8px; }
+    .slide-num { bottom: 50px; right: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: COVER -->
+<div class="slide active" id="s1">
+  <div class="cover">
+    <h1>MUSIC HUB</h1>
+    <h2>Microservices Integration Project</h2>
+    <p class="sub" style="margin-top:16px;">System Integration & Architecture — CC106</p>
+    <div style="margin-top:50px;">
+      <p style="font-size:20px;color:#4ecca3;">Ebasan, Ruben Mathew &amp; Estomo, Carey</p>
+      <p class="date">May 2026</p>
+    </div>
+  </div>
+  <div class="slide-num">1 / 14</div>
+</div>
+
+<!-- SLIDE 2: PROJECT OVERVIEW -->
+<div class="slide" id="s2">
+  <h2>Project Overview</h2>
+  <p>Music Hub is a <strong>web-based music streaming application</strong> that lets users:</p>
+  <div class="grid-3">
+    <div class="card"><h4>🎵 Browse & Play</h4><p>Search, filter, and play music with a persistent audio player</p></div>
+    <div class="card"><h4>❤️ Favorites</h4><p>Save favorite tracks and create custom playlists</p></div>
+    <div class="card"><h4>⚙️ Admin Dashboard</h4><p>Manage tracks, users, and view platform statistics</p></div>
+  </div>
+  <div style="margin-top:20px;">
+    <p><span class="badge" style="background:#4361ee;">Original</span> Built with HTML, CSS, JavaScript + Supabase</p>
+    <p><span class="badge" style="background:#4ecca3;">Extended</span> Now with 3 microservices (Analytics, Recommendation, User Management)</p>
+  </div>
+  <div class="slide-num">2 / 14</div>
+</div>
+
+<!-- SLIDE 3: PROBLEM -->
+<div class="slide" id="s3">
+  <h2>The Problem</h2>
+  <p>The original system had critical gaps:</p>
+  <div class="grid-2" style="margin-top:10px;">
+    <div class="card" style="border-color:#e94560;">
+      <h4 style="color:#e94560;">✗ No Play Tracking</h4>
+      <p>No way to know which songs users play most</p>
+    </div>
+    <div class="card" style="border-color:#e94560;">
+      <h4 style="color:#e94560;">✗ No Recommendations</h4>
+      <p>Every user sees the same tracks — no personalization</p>
+    </div>
+    <div class="card" style="border-color:#e94560;">
+      <h4 style="color:#e94560;">✗ No REST APIs</h4>
+      <p>All logic in client-side JavaScript — no separation of concerns</p>
+    </div>
+    <div class="card" style="border-color:#e94560;">
+      <h4 style="color:#e94560;">✗ No Analytics</h4>
+      <p>Admin has zero data-driven insights about user engagement</p>
+    </div>
+  </div>
+  <div class="slide-num">3 / 14</div>
+</div>
+
+<!-- SLIDE 4: BEFORE ARCHITECTURE -->
+<div class="slide" id="s4">
+  <h2>BEFORE Integration</h2>
+  <p>Original system architecture — tightly coupled, client-side only</p>
+  <div class="diagram" style="margin-top:10px;border-color:#888;">
+    <div style="font-size:22px;font-weight:bold;">🌐 Browser</div>
+    <div class="arrow">⬇</div>
+    <div style="font-size:22px;font-weight:bold;">☁️ Supabase</div>
+    <div style="color:#888;font-size:14px;">Auth | PostgreSQL Database | Storage</div>
+  </div>
+  <div style="margin-top:16px;">
+    <p style="color:#e94560;">⚠ All business logic in <code>script.js</code> — database queries from the browser</p>
+  </div>
+  <div class="slide-num">4 / 14</div>
+</div>
+
+<!-- SLIDE 5: AFTER ARCHITECTURE -->
+<div class="slide" id="s5">
+  <h2>AFTER Integration</h2>
+  <p>New architecture with independent microservices</p>
+  <div class="diagram" style="margin-top:10px;">
+    <div style="font-size:20px;font-weight:bold;">🌐 Browser (Frontend)</div>
+    <div class="arrow">⬇ ⬇ ⬇</div>
+    <div>
+      <span class="badge" style="font-size:14px;padding:5px 14px;">📊 Analytics</span>
+      <span class="badge" style="background:#4ecca3;font-size:14px;padding:5px 14px;">🎯 Recommendations</span>
+      <span class="badge" style="background:#f8961e;font-size:14px;padding:5px 14px;">🔐 User Mgmt</span>
+      <span class="badge" style="background:#4361ee;font-size:14px;padding:5px 14px;">🔐 Supabase (direct)</span>
+    </div>
+    <div class="arrow">⬇</div>
+    <div style="font-size:20px;font-weight:bold;">☁️ Supabase Database</div>
+    <div style="color:#4ecca3;font-size:14px;">+ plays table <span style="color:#888;">(NEW)</span></div>
+  </div>
+  <div style="margin-top:10px;">
+    <p><span class="badge" style="background:#4ecca3;">✓</span> Separation of concerns — services are independent</p>
+    <p><span class="badge" style="background:#4ecca3;">✓</span> REST APIs for all analytics, recommendation & user data</p>
+    <p><span class="badge" style="background:#4ecca3;">✓</span> Each service deployed independently on Render</p>
+  </div>
+  <div class="slide-num">5 / 14</div>
+</div>
+
+<!-- SLIDE 6: SERVICES OVERVIEW -->
+<div class="slide" id="s6">
+  <h2>Microservices Overview</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h4>📊 Analytics Service</h4>
+      <p><strong>Role:</strong> Track play events, compute stats</p>
+      <p><strong>Deployed:</strong> sia-music-hub-analytics.onrender.com</p>
+      <div style="margin-top:6px;">
+        <div class="endpoint"><span class="method">POST</span> <span class="url">/api/analytics/play</span></div>
+        <div class="endpoint"><span class="method">GET</span> <span class="url">/api/analytics/tracks/popular</span></div>
+        <div class="endpoint"><span class="method">GET</span> <span class="url">/api/analytics/overview</span></div>
+        <div class="endpoint"><span class="method">GET</span> <span class="url">/api/analytics/tracks/:id/stats</span></div>
+        <div class="endpoint"><span class="method">GET</span> <span class="url">/api/analytics/users/:id/stats</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h4>🎯 Recommendation Service</h4>
+      <p><strong>Role:</strong> Suggest tracks based on favorites</p>
+      <p><strong>Deployed:</strong> music-hub-recommendations.onrender.com</p>
+      <div style="margin-top:6px;">
+        <div class="endpoint"><span class="method">GET</span> <span class="url">/api/recommendations/:userId</span></div>
+        <div class="endpoint"><span class="method">GET</span> <span class="url">/api/recommendations/track/:trackId</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h4>🔐 User Management Service</h4>
+      <p><strong>Role:</strong> User registration, login &amp; profile CRUD</p>
+      <p><strong>Deployed:</strong> music-hub-user-service.onrender.com</p>
+      <div style="margin-top:6px;">
+        <div class="endpoint"><span class="method">POST</span> <span class="url">/api/users/register</span></div>
+        <div class="endpoint"><span class="method">POST</span> <span class="url">/api/users/login</span></div>
+        <div class="endpoint"><span class="method">GET</span> <span class="url">/api/users</span> &amp; <span class="url">/api/users/:id</span></div>
+        <div class="endpoint"><span class="method">PUT</span> <span class="url">/api/users/:id</span> &amp; <span class="method">DEL</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">6 / 14</div>
+</div>
+
+<!-- SLIDE 7: DATABASE -->
+<div class="slide" id="s7">
+  <h2>Database Changes</h2>
+  <p>New table added to Supabase:</p>
+  <div class="code-block">
+    <span class="comment">-- New table for play event tracking</span><br>
+    <span class="keyword">CREATE TABLE</span> plays (<br>
+    &nbsp;&nbsp;id <span class="keyword">BIGINT GENERATED ALWAYS AS IDENTITY</span> <span class="keyword">PRIMARY KEY</span>,<br>
+    &nbsp;&nbsp;track_id <span class="keyword">BIGINT NOT NULL</span>,<br>
+    &nbsp;&nbsp;user_id <span class="keyword">TEXT NOT NULL</span>,<br>
+    &nbsp;&nbsp;played_at <span class="keyword">TIMESTAMPTZ DEFAULT NOW()</span><br>
+    );
+  </div>
+  <div class="code-block" style="margin-top:10px;">
+    <span class="comment">-- RPC function for aggregating popular tracks</span><br>
+    <span class="keyword">CREATE FUNCTION</span> get_popular_tracks(limit_count <span class="keyword">INT</span>)<br>
+    <span class="keyword">RETURNS TABLE</span>(track_id <span class="keyword">BIGINT</span>, play_count <span class="keyword">BIGINT</span>) <span class="keyword">AS</span> $$<br>
+    <span class="keyword">BEGIN</span><br>
+    &nbsp;&nbsp;<span class="keyword">RETURN QUERY SELECT</span> p.track_id, <span class="keyword">COUNT(*)</span><br>
+    &nbsp;&nbsp;<span class="keyword">FROM</span> plays p <span class="keyword">GROUP BY</span> p.track_id<br>
+    &nbsp;&nbsp;<span class="keyword">ORDER BY</span> play_count <span class="keyword">DESC LIMIT</span> limit_count;<br>
+    <span class="keyword">END</span>;<br>
+    $$ <span class="keyword">LANGUAGE plpgsql</span>;
+  </div>
+  <div class="slide-num">7 / 14</div>
+</div>
+
+<!-- SLIDE 8: FRONTEND INTEGRATION -->
+<div class="slide" id="s8">
+  <h2>Frontend Integration</h2>
+  <p>How <code>script.js</code> calls the microservices:</p>
+  <div class="code-block">
+    <span class="comment">// --- Services Base URLs ---</span><br>
+    <span class="keyword">const</span> ANALYTICS_URL = <span class="string">'https://sia-music-hub-analytics.onrender.com'</span>;<br>
+    <span class="keyword">const</span> RECOMMENDATION_URL = <span class="string">'https://music-hub-recommendations.onrender.com'</span>;<br><br>
+    <span class="comment">// 1. Log a play event (called in playTrack())</span><br>
+    fetch(`${ANALYTICS_URL}/api/analytics/play`, {<br>
+    &nbsp;&nbsp;method: <span class="string">'POST'</span>,<br>
+    &nbsp;&nbsp;headers: { <span class="string">'Content-Type'</span>: <span class="string">'application/json'</span> },<br>
+    &nbsp;&nbsp;body: JSON.stringify({ track_id, user_id })<br>
+    });<br><br>
+    <span class="comment">// 2. Load popular tracks on Home page</span><br>
+    fetch(`${ANALYTICS_URL}/api/analytics/tracks/popular?limit=5`)<br>
+    &nbsp;&nbsp;.then(r =&gt; r.json())<br>
+    &nbsp;&nbsp;.then(data =&gt; renderPopularTracks(data));<br><br>
+    <span class="comment">// 3. Load recommendations on Home page</span><br>
+    fetch(`${RECOMMENDATION_URL}/api/recommendations/${userId}?limit=4`);
+  </div>
+  <div class="slide-num">8 / 14</div>
+</div>
+
+<!-- SLIDE 9: API ENDPOINTS -->
+<div class="slide" id="s9">
+  <h2>API Endpoints Summary</h2>
+  <table>
+    <tr><th>Method</th><th>Endpoint</th><th>Service</th><th>Description</th></tr>
+    <tr><td>GET</td><td>/</td><td>Analytics</td><td>Health check</td></tr>
+    <tr><td>POST</td><td>/api/analytics/play</td><td>Analytics</td><td>Log a play event</td></tr>
+    <tr><td>GET</td><td>/api/analytics/tracks/popular</td><td>Analytics</td><td>Get popular tracks</td></tr>
+    <tr><td>GET</td><td>/api/analytics/tracks/:id/stats</td><td>Analytics</td><td>Track statistics</td></tr>
+    <tr><td>GET</td><td>/api/analytics/users/:id/stats</td><td>Analytics</td><td>User statistics</td></tr>
+    <tr><td>GET</td><td>/api/analytics/overview</td><td>Analytics</td><td>Dashboard overview</td></tr>
+    <tr><td>GET</td><td>/</td><td>Recommendation</td><td>Health check</td></tr>
+    <tr><td>GET</td><td>/api/recommendations/:userId</td><td>Recommendation</td><td>User recommendations</td></tr>
+    <tr><td>GET</td><td>/api/recommendations/track/:trackId</td><td>Recommendation</td><td>Similar tracks</td></tr>
+    <tr><td>POST</td><td>/api/users/register</td><td>User Mgmt</td><td>Register new user</td></tr>
+    <tr><td>POST</td><td>/api/users/login</td><td>User Mgmt</td><td>Login user</td></tr>
+    <tr><td>GET</td><td>/api/users</td><td>User Mgmt</td><td>List all users</td></tr>
+    <tr><td>GET</td><td>/api/users/:id</td><td>User Mgmt</td><td>Get user by ID</td></tr>
+    <tr><td>PUT</td><td>/api/users/:id</td><td>User Mgmt</td><td>Update user</td></tr>
+    <tr><td>DELETE</td><td>/api/users/:id</td><td>User Mgmt</td><td>Delete user</td></tr>
+  </table>
+  <p style="margin-top:8px;font-size:14px;color:#888;">Total: <strong style="color:#4ecca3;">15 endpoints</strong> across 3 services</p>
+  <div class="slide-num">9 / 14</div>
+</div>
+
+<!-- SLIDE 10: DEPLOYMENT -->
+<div class="slide" id="s10">
+  <h2>Deployment on Render</h2>
+  <div class="grid-2" style="margin-top:10px;">
+    <div class="card" style="text-align:center;">
+      <h4>📊 Analytics Service</h4>
+      <p style="font-size:13px;word-break:break-all;">sia-music-hub-analytics.onrender.com</p>
+      <p style="color:#4ecca3;">✅ Running</p>
+    </div>
+    <div class="card" style="text-align:center;">
+      <h4>🎯 Recommendation Service</h4>
+      <p style="font-size:13px;word-break:break-all;">music-hub-recommendations.onrender.com</p>
+      <p style="color:#4ecca3;">✅ Running</p>
+    </div>
+    <div class="card" style="text-align:center;">
+      <h4>🔐 User Management Service</h4>
+      <p style="font-size:13px;word-break:break-all;">music-hub-user-service.onrender.com</p>
+      <p style="color:#4ecca3;">✅ Running</p>
+    </div>
+  </div>
+  <div style="margin-top:12px;">
+    <h4>Deployment Process</h4>
+    <ul>
+      <li>Push code to GitHub repository</li>
+      <li>Create Web Service on Render → connect GitHub repo</li>
+      <li>Set root directory (e.g., <code>analytics-service</code>)</li>
+      <li>Build: <code>npm install</code> | Start: <code>node index.js</code></li>
+      <li>Add environment variables (SUPABASE_URL, SUPABASE_KEY, PORT)</li>
+      <li>Deploy — automatic build and start</li>
+    </ul>
+  </div>
+  <div class="slide-num">10 / 14</div>
+</div>
+
+<!-- SLIDE 11: CHALLENGES -->
+<div class="slide" id="s11">
+  <h2>Challenges & Solutions</h2>
+  <table>
+    <tr><th>Challenge</th><th>Solution</th></tr>
+    <tr><td>RLS infinite recursion on admin check</td><td>SECURITY DEFINER function bypasses RLS</td></tr>
+    <tr><td>Supabase Storage upload 403 errors</td><td>Public buckets with proper RLS policies</td></tr>
+    <tr><td>CORS blocking frontend requests</td><td>cors middleware in Express</td></tr>
+    <tr><td>Aggregate query not working via JS client</td><td>PostgreSQL RPC function with raw SQL</td></tr>
+    <tr><td>Render cold starts (free tier)</td><td>~30s delay on first request after inactivity</td></tr>
+    <tr><td>Git push authentication failure</td><td>GitHub PAT with repo scope</td></tr>
+  </table>
+  <div class="slide-num">11 / 14</div>
+</div>
+
+<!-- SLIDE 12: SAMPLE API CALLS -->
+<div class="slide" id="s12">
+  <h2>Sample API Calls</h2>
+  <div class="grid-2" style="margin-top:8px;">
+    <div>
+      <h4>Log a Play</h4>
+      <div class="code-block" style="font-size:11px;">
+        curl -X POST .../api/analytics/play \<br>
+        &nbsp;&nbsp;-H <span class="string">"Content-Type: application/json"</span> \<br>
+        &nbsp;&nbsp;-d <span class="string">'{"track_id":1,"user_id":"test"}'</span>
+      </div>
+    </div>
+    <div>
+      <h4>Popular Tracks</h4>
+      <div class="code-block" style="font-size:11px;">
+        curl .../api/analytics/tracks/popular<br>
+        <span class="comment"># [{ "track_id": 1, "play_count": 42 }]</span>
+      </div>
+    </div>
+    <div>
+      <h4>Recommendations</h4>
+      <div class="code-block" style="font-size:11px;">
+        curl .../api/recommendations/test<br>
+        <span class="comment"># { "recommendations": [...], "based_on": "recent" }</span>
+      </div>
+    </div>
+    <div>
+      <h4>Dashboard Overview</h4>
+      <div class="code-block" style="font-size:11px;">
+        curl .../api/analytics/overview<br>
+        <span class="comment"># { "total_plays": 245, "total_tracks": 50 }</span>
+      </div>
+    </div>
+    <div>
+      <h4>Register User</h4>
+      <div class="code-block" style="font-size:11px;">
+        curl -X POST .../api/users/register \<br>
+        &nbsp;&nbsp;-H <span class="string">"Content-Type: application/json"</span> \<br>
+        &nbsp;&nbsp;-d <span class="string">'{"email":"a@b.com","password":"123"}'</span>
+      </div>
+    </div>
+    <div>
+      <h4>Login User</h4>
+      <div class="code-block" style="font-size:11px;">
+        curl -X POST .../api/users/login \<br>
+        &nbsp;&nbsp;-H <span class="string">"Content-Type: application/json"</span> \<br>
+        &nbsp;&nbsp;-d <span class="string">'{"email":"a@b.com","password":"123"}'</span>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">12 / 14</div>
+</div>
+
+<!-- SLIDE 13: TESTING RESULTS -->
+<div class="slide" id="s13">
+  <h2>Testing & Validation</h2>
+  <table>
+    <tr><th>Test Case</th><th>Endpoint</th><th>Expected</th><th>Result</th></tr>
+    <tr><td>Health check</td><td>GET /</td><td>200 + status JSON</td><td style="color:#4ecca3;">✅</td></tr>
+    <tr><td>Log play</td><td>POST /api/analytics/play</td><td>200 + success</td><td style="color:#4ecca3;">✅</td></tr>
+    <tr><td>Popular tracks</td><td>GET /tracks/popular</td><td>200 + array</td><td style="color:#4ecca3;">✅</td></tr>
+    <tr><td>Track stats</td><td>GET /tracks/1/stats</td><td>200 + stats object</td><td style="color:#4ecca3;">✅</td></tr>
+    <tr><td>User stats</td><td>GET /users/test/stats</td><td>200 + stats object</td><td style="color:#4ecca3;">✅</td></tr>
+    <tr><td>Dashboard overview</td><td>GET /overview</td><td>200 + aggregate</td><td style="color:#4ecca3;">✅</td></tr>
+    <tr><td>User recommendations</td><td>GET /recommendations/test</td><td>200 + recommendations</td><td style="color:#4ecca3;">✅</td></tr>
+    <tr><td>Similar tracks</td><td>GET /track/1</td><td>200 + similar array</td><td style="color:#4ecca3;">✅</td></tr>
+    <tr><td>Register user</td><td>POST /api/users/register</td><td>201 + user object</td><td style="color:#4ecca3;">✅</td></tr>
+    <tr><td>Login user</td><td>POST /api/users/login</td><td>200 + session + user</td><td style="color:#4ecca3;">✅</td></tr>
+    <tr><td>Missing fields</td><td>POST play (no body)</td><td>400 error</td><td style="color:#4ecca3;">✅</td></tr>
+    <tr><td>Invalid track ID</td><td>GET /track/9999</td><td>200 + empty</td><td style="color:#4ecca3;">✅</td></tr>
+  </table>
+  <p style="margin-top:8px;font-size:14px;">All <strong style="color:#4ecca3;">12 test cases</strong> passed via Postman validation</p>
+  <div class="slide-num">13 / 14</div>
+</div>
+
+<!-- SLIDE 14: THANK YOU -->
+<div class="slide" id="s14">
+  <div style="text-align:center;padding-top:10vh;">
+    <h1 style="font-size:48px;">Thank You</h1>
+    <h2 style="font-size:28px;color:#4ecca3;border:none;margin-bottom:20px;">Questions?</h2>
+    <div class="card" style="max-width:480px;margin:0 auto;">
+      <p style="font-size:14px;"><strong>GitHub (Frontend):</strong><br>github.com/ebasanrubenmathew/cc106ffinal-output</p>
+      <p style="font-size:14px;margin-top:8px;"><strong>GitHub (Microservices):</strong><br>github.com/ebasanrubenmathew/-sia-music-hub-microservices</p>
+      <p style="font-size:14px;margin-top:8px;"><strong>Analytics:</strong> sia-music-hub-analytics.onrender.com</p>
+      <p style="font-size:14px;margin-top:4px;"><strong>Recommendations:</strong> music-hub-recommendations.onrender.com</p>
+      <p style="font-size:14px;margin-top:4px;"><strong>User Management:</strong> music-hub-user-service.onrender.com</p>
+    </div>
+  </div>
+  <div class="slide-num">14 / 14</div>
+</div>
+
+<!-- NAVIGATION -->
+<div class="nav">
+  <button onclick="prevSlide()">◀</button>
+  <div id="dots" style="display:flex;gap:6px;align-items:center;"></div>
+  <button onclick="nextSlide()">▶</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  let current = 0;
+
+  const dotsContainer = document.getElementById('dots');
+  slides.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => goToSlide(i);
+    dotsContainer.appendChild(dot);
+  });
+
+  function goToSlide(n) {
+    slides[current].classList.remove('active');
+    dotsContainer.children[current].classList.remove('active');
+    current = n;
+    slides[current].classList.add('active');
+    dotsContainer.children[current].classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function nextSlide() { goToSlide((current + 1) % slides.length); }
+  function prevSlide() { goToSlide((current - 1 + slides.length) % slides.length); }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+    if (e.key === 'ArrowLeft') prevSlide();
+  });
+</script>
+
+</body>
+</html>

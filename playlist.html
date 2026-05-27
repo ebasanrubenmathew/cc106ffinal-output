@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Hub — Playlists</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell app-shell">
+    <section class="hero-top">
+      <div class="hero-header">
+        <a class="home-link" href="Home.html">
+          <div class="logo-placeholder">
+            <img class="logo-image" src="Music.logo.jpg" alt="Music Hub logo" />
+          </div>
+        </a>
+        <a class="home-link" href="Home.html">
+          <div class="hero-title">MUSIC HUB</div>
+        </a>
+      </div>
+    </section>
+
+    <div class="app-inner">
+      <aside class="sidebar">
+        <a class="nav-icon" href="Home.html" title="Home">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 10.5L12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10.5z" stroke="#f4ebe4" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="nav-icon" href="Profile.html" title="Profile">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="8" r="3" stroke="#f4ebe4" stroke-width="1.2"/><path d="M4 20a8 8 0 0 1 16 0" stroke="#f4ebe4" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </a>
+        <a class="nav-icon" href="library.html" title="Library">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="4" width="6" height="16" rx="1" stroke="#f4ebe4" stroke-width="1.2"/><rect x="15" y="4" width="6" height="11" rx="1" stroke="#f4ebe4" stroke-width="1.2"/></svg>
+        </a>
+        <a class="nav-icon active" href="playlist.html" title="Playlists">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h14" stroke="#f4ebe4" stroke-width="1.2" stroke-linecap="round"/><path d="M3 10h10" stroke="#f4ebe4" stroke-width="1.2" stroke-linecap="round"/><circle cx="19" cy="17" r="3" stroke="#f4ebe4" stroke-width="1.2"/></svg>
+        </a>
+        <a class="nav-icon" href="favorite.html" title="Favorites">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20.8 6.6a4.5 4.5 0 0 0-6.3 0L12 9.1l-2.5-2.5a4.5 4.5 0 1 0-6.3 6.3L12 21l8.8-8.8a4.5 4.5 0 0 0 0-6.3z" stroke="#f4ebe4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="nav-icon" id="signout-btn" href="#" title="Sign Out">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4m7 14l5-5-5-5m5 5H9" stroke="#f4ebe4" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </aside>
+
+      <main class="content-area">
+        <div class="pl-header">
+          <div class="section-header-left">
+            <div class="section-icon">📋</div>
+            <h2 class="section-title" id="pl-page-title">Your Playlists</h2>
+          </div>
+          <button class="pl-create-btn" id="pl-create-btn">+ New Playlist</button>
+        </div>
+
+        <div id="pl-back-row" style="display:none;margin-bottom:16px;">
+          <button id="pl-back-btn" class="pl-back-btn">← Back to Playlists</button>
+        </div>
+
+        <section class="card-panel" id="pl-list-panel">
+          <div class="pl-grid" id="pl-list-grid"></div>
+        </section>
+
+        <section class="card-panel" id="pl-detail-panel" style="display:none;">
+          <h2 class="section-title" id="pl-detail-title"></h2>
+          <div class="pl-grid" id="pl-detail-grid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
